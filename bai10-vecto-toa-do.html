@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <style>
-:root{--bg:#f6f5f1;--card:#fff;--ink:#1d2330;--mute:#6b7280;--line:#e4e1d8;--accent:#0f6b63;--accent2:#e8f3f1;--T:#15803d;--F:#b91c1c;--warn:#fff7e0;--warnb:#f0b429;--hook:#eaf7ef;--hookb:#34a36a}
+:root{--bg:#f8f6fd;--card:#fff;--ink:#1d2330;--mute:#6b7280;--line:#e4e1d8;--accent:#6b4fbb;--accent2:#f1ecfd;--T:#15803d;--F:#b91c1c;--warn:#fff7e0;--warnb:#f0b429;--hook:#f4effd;--hookb:#8b5cf6}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.6;font-size:16px}
 .wrap{max-width:780px;margin:0 auto;padding:28px 18px 60px}
@@ -243,7 +243,7 @@ function grid(){
   return s;
 }
 const defs=`<defs>
-  <marker id="mt" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#0f6b63"/></marker>
+  <marker id="mt" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#6b4fbb"/></marker>
   <marker id="mb" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#2563eb"/></marker>
   <marker id="mo" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#ea580c"/></marker>
   <marker id="mp" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#7c3aed"/></marker>
@@ -266,8 +266,8 @@ function s1(){
   s+=arrow([0,0],[1,0],'#2563eb','mb',2)+arrow([0,0],[0,1],'#2563eb','mb',2);
   s+=`<text x="${X(1)-4}" y="${Y(0)+16}" font-size="13" font-weight="700" fill="#2563eb">i</text><text x="${X(0)+6}" y="${Y(1)-4}" font-size="13" font-weight="700" fill="#2563eb">j</text>`;
   s+=seg([x,0],[x,y],'#9ca3af',1.5,'4 4')+seg([0,y],[x,y],'#9ca3af',1.5,'4 4');
-  s+=arrow([0,0],[x,y],'#0f6b63','mt',3.5);
-  s+=`<text x="${X(x)+6}" y="${Y(y)-6}" font-size="14" font-weight="700" fill="#0f6b63">u</text>`;
+  s+=arrow([0,0],[x,y],'#6b4fbb','mt',3.5);
+  s+=`<text x="${X(x)+6}" y="${Y(y)-6}" font-size="14" font-weight="700" fill="#6b4fbb">u</text>`;
   $('#s1').innerHTML=s;
   $('#r1').innerHTML=`
     <div class="ro s"><div class="k">u</div><div class="v">${vf(x,y)}</div></div>
@@ -282,10 +282,10 @@ function s2(){
   const ux=+$('#ux2').value, uy=+$('#uy2').value, vx=+$('#vx2').value, vy=+$('#vy2').value, k=+$('#k2').value;
   ['ux2v','uy2v','vx2v','vy2v','k2v'].forEach((id,i)=>$('#'+id).textContent=[ux,uy,vx,vy,k][i]);
   let s=defs+grid();
-  s+=arrow([0,0],[ux,uy],'#0f6b63','mt',3.5);
+  s+=arrow([0,0],[ux,uy],'#6b4fbb','mt',3.5);
   s+=arrow([ux,uy],[ux+vx,uy+vy],'#ea580c','mo',3);
   s+=arrow([0,0],[ux+vx,uy+vy],'#7c3aed','mp',3,'6 4');
-  s+=`<text x="${X(ux)+6}" y="${Y(uy)-6}" font-size="13" font-weight="700" fill="#0f6b63">u</text>`;
+  s+=`<text x="${X(ux)+6}" y="${Y(uy)-6}" font-size="13" font-weight="700" fill="#6b4fbb">u</text>`;
   s+=`<text x="${X(ux+vx)+6}" y="${Y(uy+vy)-6}" font-size="13" font-weight="700" fill="#7c3aed">u + v</text>`;
   $('#s2').innerHTML=s;
   const row=(name,a)=>`<tr><td style="text-align:left">${name}</td><td>(${dec(a[0],1)}; ${dec(a[1],1)})</td></tr>`;
@@ -312,7 +312,7 @@ function s3(){
   ['mx3v','my3v','nx3v','ny3v'].forEach((id,i)=>$('#'+id).textContent=[mx,my,nx,ny][i]);
   let s=defs+grid();
   if(mx!==nx||my!==ny) s+=arrow([mx,my],[nx,ny],'#7c3aed','mp',3);
-  s+=dot([mx,my],'#0f6b63','M',8,-8)+dot([nx,ny],'#ea580c','N',8,-8);
+  s+=dot([mx,my],'#6b4fbb','M',8,-8)+dot([nx,ny],'#ea580c','N',8,-8);
   $('#s3').innerHTML=s;
   const dx=nx-mx, dy=ny-my;
   $('#r3').innerHTML=`
@@ -329,7 +329,7 @@ function s4(){
   const I=[(A[0]+B[0])/2,(A[1]+B[1])/2];
   const G=[(A[0]+B[0]+C[0])/3,(A[1]+B[1]+C[1])/3];
   let s=defs+grid();
-  s+=`<polygon points="${X(A[0])},${Y(A[1])} ${X(B[0])},${Y(B[1])} ${X(C[0])},${Y(C[1])}" fill="#e8f3f1" stroke="#0f6b63" stroke-width="2" stroke-linejoin="round"/>`;
+  s+=`<polygon points="${X(A[0])},${Y(A[1])} ${X(B[0])},${Y(B[1])} ${X(C[0])},${Y(C[1])}" fill="#f1ecfd" stroke="#6b4fbb" stroke-width="2" stroke-linejoin="round"/>`;
   s+=seg(C,I,'#7c3aed',1.5,'5 4');
   s+=dot(A,'#1d2330','A',-14,16)+dot(B,'#1d2330','B',8,-8)+dot(C,'#1d2330','C',8,-8);
   s+=`<circle cx="${X(I[0])}" cy="${Y(I[1])}" r="5" fill="#7c3aed"/><text x="${X(I[0])+8}" y="${Y(I[1])-6}" font-size="13" font-weight="700" fill="#7c3aed">I</text>`;

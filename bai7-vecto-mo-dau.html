@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f5f1;--card:#fff;--ink:#1d2330;--mute:#6b7280;--line:#e4e1d8;--accent:#0f6b63;--accent2:#e8f3f1;--T:#15803d;--F:#b91c1c;--A:#2563eb;--B:#ea580c;--warn:#fff7e0;--warnb:#f0b429;--hook:#eaf7ef;--hookb:#34a36a}
+:root{--bg:#f8f6fd;--card:#fff;--ink:#1d2330;--mute:#6b7280;--line:#e4e1d8;--accent:#6b4fbb;--accent2:#f1ecfd;--T:#15803d;--F:#b91c1c;--A:#2563eb;--B:#ea580c;--warn:#fff7e0;--warnb:#f0b429;--hook:#f4effd;--hookb:#8b5cf6}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.6;font-size:16px}
 .wrap{max-width:780px;margin:0 auto;padding:28px 18px 60px}
@@ -175,7 +175,7 @@ function grid(){
   return s;
 }
 const defs=`<defs>
-  <marker id="mt" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#0f6b63"/></marker>
+  <marker id="mt" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#6b4fbb"/></marker>
   <marker id="mb" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#2563eb"/></marker>
   <marker id="mo" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#ea580c"/></marker>
 </defs>`;
@@ -188,7 +188,7 @@ function s1(){
   const ax=+$('#ax1').value, ay=+$('#ay1').value, bx=+$('#bx1').value, by=+$('#by1').value;
   $('#ax1v').textContent=ax; $('#ay1v').textContent=ay; $('#bx1v').textContent=bx; $('#by1v').textContent=by;
   const dx=bx-ax, dy=by-ay, len=Math.hypot(dx,dy);
-  let s=defs+grid()+arrow([ax,ay],[bx,by],'#0f6b63','mt',3.5);
+  let s=defs+grid()+arrow([ax,ay],[bx,by],'#6b4fbb','mt',3.5);
   s+=`<circle cx="${X(ax)}" cy="${Y(ay)}" r="6" fill="#1d2330"/><text x="${X(ax)-14}" y="${Y(ay)+18}" font-size="14" font-weight="700" fill="#1d2330">A</text>`;
   s+=`<circle cx="${X(bx)}" cy="${Y(by)}" r="6" fill="#1d2330"/><text x="${X(bx)+8}" y="${Y(by)-8}" font-size="14" font-weight="700" fill="#1d2330">B</text>`;
   $('#s1').innerHTML=s;

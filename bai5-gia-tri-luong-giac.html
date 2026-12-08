@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f5f1;--card:#fff;--ink:#1d2330;--mute:#6b7280;--line:#e4e1d8;--accent:#0f6b63;--accent2:#e8f3f1;--T:#15803d;--F:#b91c1c;--A:#2563eb;--B:#ea580c;--warn:#fff7e0;--warnb:#f0b429;--hook:#eaf7ef;--hookb:#34a36a}
+:root{--bg:#f8f6fd;--card:#fff;--ink:#1d2330;--mute:#6b7280;--line:#e4e1d8;--accent:#6b4fbb;--accent2:#f1ecfd;--T:#15803d;--F:#b91c1c;--A:#2563eb;--B:#ea580c;--warn:#fff7e0;--warnb:#f0b429;--hook:#f4effd;--hookb:#8b5cf6}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.6;font-size:16px}
 .wrap{max-width:780px;margin:0 auto;padding:28px 18px 60px}
@@ -238,10 +238,10 @@ function renderPlane(){
   <text x="192" y="52" font-size="12" fill="#6b7280">1</text>
   <line x1="${mx}" y1="${my}" x2="${mx}" y2="200" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 4"/>
   <line x1="${mx}" y1="${my}" x2="200" y2="${my}" stroke="#ea580c" stroke-width="2" stroke-dasharray="5 4"/>
-  <line x1="200" y1="200" x2="${mx}" y2="${my}" stroke="#0f6b63" stroke-width="3"/>
-  ${A>0&&A<180?`<path d="M ${cx+40} ${cy} A 40 40 0 0 0 ${arcX} ${arcY}" fill="none" stroke="#0f6b63" stroke-width="1.5"/>`:''}
-  <text x="${cx+48}" y="${cy-8}" font-size="14" fill="#0f6b63" font-weight="700">α</text>
-  <circle cx="${mx}" cy="${my}" r="6.5" fill="#0f6b63"/>
+  <line x1="200" y1="200" x2="${mx}" y2="${my}" stroke="#6b4fbb" stroke-width="3"/>
+  ${A>0&&A<180?`<path d="M ${cx+40} ${cy} A 40 40 0 0 0 ${arcX} ${arcY}" fill="none" stroke="#6b4fbb" stroke-width="1.5"/>`:''}
+  <text x="${cx+48}" y="${cy-8}" font-size="14" fill="#6b4fbb" font-weight="700">α</text>
+  <circle cx="${mx}" cy="${my}" r="6.5" fill="#6b4fbb"/>
   <text x="${mx+8}" y="${my-8}" font-size="14" fill="#1d2330" font-weight="700">M(${dec(x)}; ${dec(y)})</text>
   <text x="${(mx+200)/2-22}" y="216" font-size="12" fill="#2563eb" font-weight="600">cos α</text>
   <text x="206" y="${(my+200)/2+4}" font-size="12" fill="#ea580c" font-weight="600">sin α</text>
@@ -311,7 +311,7 @@ function dgm(a){
 function renderTrap(){
   const k=+$('#trapK').value/100;
   const a1=Math.asin(k)*180/Math.PI, a2=180-a1;
-  scene($('#trapSvg'),[{a:a1,c:'#0f6b63',l:'M₁'},{a:a2,c:'#ea580c',l:'M₂'}]);
+  scene($('#trapSvg'),[{a:a1,c:'#6b4fbb',l:'M₁'},{a:a2,c:'#ea580c',l:'M₂'}]);
   const ks=k.toFixed(2).replace('.',',');
   $('#trapTxt').innerHTML=`sin x = ${ks} → x₁ ≈ ${dgm(a1)}, x₂ ≈ ${dgm(a2)}`+(k===1?' (trùng nhau)':'');
 }
