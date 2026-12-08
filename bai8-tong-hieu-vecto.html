@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 8 · Tổng và hiệu của hai vectơ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1d2330;--mute:#6b7280;--line:#e4e1d8;--accent:#0f6b63;--accent2:#e8f3f1;--T:#15803d;--F:#b91c1c;--A:#2563eb;--B:#ea580c;--warn:#fff7e0;--warnb:#f0b429;--hook:#eaf7ef;--hookb:#34a36a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.6;font-size:16px}
+.wrap{max-width:780px;margin:0 auto;padding:28px 18px 60px}
+header{margin-bottom:22px}
+.tag{display:inline-block;background:var(--accent);color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;letter-spacing:.3px}
+h1{font-size:26px;margin:10px 0 6px;line-height:1.25}
+.sub{color:var(--mute);margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.sec{display:flex;gap:12px;align-items:center;margin:0 0 12px}
+.num{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.sec h2{font-size:19px;margin:0;line-height:1.3}
+p{margin:8px 0}
+.hook{background:var(--hook);border-left:4px solid var(--hookb);border-radius:10px;padding:12px 14px;margin:12px 0}
+.trap{background:var(--warn);border-left:4px solid var(--warnb);border-radius:10px;padding:12px 14px;margin:12px 0}
+.def{background:var(--accent2);border-radius:10px;padding:12px 14px;margin:12px 0}
+.def b{color:var(--accent)}
+.btn{border:0;background:var(--accent);color:#fff;font:inherit;font-weight:600;border-radius:10px;padding:9px 14px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--accent);border:1.5px solid var(--accent)}
+.slider{width:100%;accent-color:var(--accent);margin:2px 0}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;margin-top:8px}
+.ctl label{font-size:14px;color:var(--mute);display:flex;justify-content:space-between}
+.ctl label b{color:var(--ink)}
+.svgbox{background:#fff;border-radius:12px;border:1px solid var(--line);padding:8px}
+svg text{font-family:"Be Vietnam Pro",sans-serif}
+.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.ro{border-radius:12px;padding:10px;text-align:center;background:#fafaf7;border:1px solid var(--line)}
+.ro .k{font-size:13px;color:var(--mute)}
+.ro .v{font-size:17px;font-weight:700;margin-top:2px}
+.ro.s{border-color:#93c5fd}.ro.c{border-color:#fdba74}.ro.p{border-color:#c4b5fd}
+.verdict{margin-top:10px;padding:12px 14px;border-radius:12px;background:#fafaf7;border:1px solid var(--line);font-weight:600}
+.reveal{margin-top:10px}
+.ans{display:none;background:#fafaf7;border:1px dashed #cfcab9;border-radius:10px;padding:12px;margin-top:8px}
+.ans.show{display:block}
+.q{margin:6px 0}
+.ex{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;background:#fcfcfa}
+.ex h3{margin:0 0 6px;font-size:16px;color:var(--accent)}
+.mini{font-size:14px;color:var(--mute)}
+@media (max-width:560px){.readout{grid-template-columns:repeat(2,1fr)}h1{font-size:22px}.ctl{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="tag">Chương IV · Vectơ</span>
+  <h1>Bài 8. Tổng và hiệu của hai vectơ</h1>
+  <p class="sub">Cộng và trừ vectơ giúp tổng hợp các tác động cùng lúc, ví dụ vận tốc thực tế của thuyền khi vừa có vận tốc riêng vừa chịu sự đẩy của dòng nước.</p>
+</header>
+
+<div class="hook"><b>Gợi mở.</b> Thuyền tự chạy với vận tốc riêng, dòng nước đẩy thuyền với vận tốc khác. Vận tốc thực tế của thuyền là tổng của hai vận tốc đó. Ta cộng hai vectơ để tìm kết quả.</div>
+
+<!-- 1 -->
+<div class="card">
+  <div class="sec"><div class="num">1</div><h2>Tổng của hai vectơ</h2></div>
+  <div class="def">
+    <div>• <b>Quy tắc ba điểm:</b> với ba điểm bất kì A, B, C, ta có AB + BC = AC.</div>
+    <div>• <b>Quy tắc hình bình hành:</b> nếu ABCD là hình bình hành thì AB + AD = AC.</div>
+  </div>
+  <p class="mini">Để cộng hai vectơ u và v, đặt điểm đầu của v trùng điểm cuối của u. Tổng u + v là vectơ đi từ điểm đầu của u tới điểm cuối của v.</p>
+
+  <p><b>Thử nghiệm:</b> kéo các thanh để chọn vectơ vận tốc riêng u của thuyền (màu xanh) và vận tốc dòng nước v (màu cam). Vectơ tổng u + v (màu tím) được vẽ tự động.</p>
+  <div class="svgbox"><svg id="s1" viewBox="0 0 400 260" width="100%"></svg></div>
+  <div class="ctl">
+    <label>u: x <b id="ux1v"></b></label>
+    <label>u: y <b id="uy1v"></b></label>
+    <label>v: x <b id="vx1v"></b></label>
+    <label>v: y <b id="vy1v"></b></label>
+  </div>
+  <input id="ux1" class="slider" type="range" min="-3" max="3" step="1" value="3">
+  <input id="uy1" class="slider" type="range" min="-3" max="3" step="1" value="0">
+  <input id="vx1" class="slider" type="range" min="-3" max="3" step="1" value="0">
+  <input id="vy1" class="slider" type="range" min="-3" max="3" step="1" value="2">
+  <div class="readout" id="r1"></div>
+  <div class="verdict" id="v1"></div>
+
+  <div class="ex">
+    <h3>Ví dụ của mình: thuyền qua sông</h3>
+    <p>Thuyền có vận tốc riêng 4 km/h hướng đông. Dòng nước chảy 3 km/h hướng bắc. Tính độ lớn vận tốc thực tế của thuyền.</p>
+    <div class="reveal"><button class="btn ghost rv" data-lbl="Xem gợi ý">Xem gợi ý</button>
+      <div class="ans"><p>Vận tốc thực tế là tổng u + v, với hai vectơ vuông góc nhau. Dùng Pythagoras.</p></div></div>
+    <div class="reveal"><button class="btn ghost rv" data-lbl="Xem đáp án">Xem đáp án</button>
+      <div class="ans"><p>|u + v| = √(4² + 3²) = 5 km/h.</p></div></div>
+  </div>
+
+  <div class="ex">
+    <h3>Ví dụ của mình: cộng ba vectơ bằng quy tắc ba điểm</h3>
+    <p>Hình chữ nhật ABCD có AB = 6, AD = 8. Tính độ dài các vectơ AB + AD và AB + CD.</p>
+    <div class="reveal"><button class="btn ghost rv" data-lbl="Xem gợi ý">Xem gợi ý</button>
+      <div class="ans"><p>AB + AD = AC theo quy tắc hình bình hành. CD ngược hướng và bằng AB nên CD = −AB.</p></div></div>
+    <div class="reveal"><button class="btn ghost rv" data-lbl="Xem đáp án">Xem đáp án</button>
+      <div class="ans"><p>|AB + AD| = |AC| = √(6² + 8²) = 10. Còn AB + CD = AB − AB = 0, là vectơ-không.</p></div></div>
+  </div>
+
+  <div class="trap"><b>Tính chất:</b> với mọi vectơ a, b, c, ta có a + b = b + a (giao hoán), (a + b) + c = a + (b + c) (kết hợp), và a + 0 = a (vectơ-không là phần tử trung hòa). Nhờ kết hợp, ta có thể viết a + b + c mà không cần dấu ngoặc.</div>
+</div>
+
+<!-- 2 -->
+<div class="card">
+  <div class="sec"><div class="num">2</div><h2>Hiệu của hai vectơ</h2></div>
+  <div class="def">
+    <div>• <b>Vectơ đối</b> của a là vectơ có cùng độ dài và ngược hướng với a, kí hiệu −a. Tổng a + (−a) = 0.</div>
+    <div>• <b>Hiệu:</b> a − b = a + (−b).</div>
+    <div>• <b>Quy tắc hiệu:</b> với ba điểm O, M, N bất kì, ta có MN = ON − OM.</div>
+  </div>
+
+  <p><b>Thử nghiệm:</b> kéo các thanh để chọn a (màu xanh) và b (màu cam), cùng gốc O. Vectơ a − b (màu tím) được vẽ từ đầu mút của b đến đầu mút của a.</p>
+  <div class="svgbox"><svg id="s2" viewBox="0 0 400 260" width="100%"></svg></div>
+  <div class="ctl">
+    <label>a: x <b id="ax2v"></b></label>
+    <label>a: y <b id="ay2v"></b></label>
+    <label>b: x <b id="bx2v"></b></label>
+    <label>b: y <b id="by2v"></b></label>
+  </div>
+  <input id="ax2" class="slider" type="range" min="-4" max="4" step="1" value="4">
+  <input id="ay2" class="slider" type="range" min="-4" max="4" step="1" value="3">
+  <input id="bx2" class="slider" type="range" min="-4" max="4" step="1" value="1">
+  <input id="by2" class="slider" type="range" min="-4" max="4" step="1" value="-2">
+  <div class="readout" id="r2"></div>
+  <div class="verdict" id="v2"></div>
+
+  <div class="ex">
+    <h3>Ví dụ của mình</h3>
+    <p>Cho A(1; 2), B(4; 6), C(7; 3). Tính tọa độ vectơ AB − AC, rồi chỉ ra vectơ bằng nó.</p>
+    <div class="reveal"><button class="btn ghost rv" data-lbl="Xem gợi ý">Xem gợi ý</button>
+      <div class="ans"><p>Tính AB = B − A và AC = C − A, rồi lấy hiệu tọa độ. Sau đó dùng quy tắc hiệu để xem AB − AC bằng vectơ nào.</p></div></div>
+    <div class="reveal"><button class="btn ghost rv" data-lbl="Xem đáp án">Xem đáp án</button>
+      <div class="ans"><p>AB = (3; 4), AC = (6; 1), nên AB − AC = (−3; 3). Vectơ CB = B − C = (−3; 3) cũng có tọa độ đó, nên AB − AC = CB.</p></div></div>
+  </div>
+</div>
+
+<!-- 3 -->
+<div class="card">
+  <div class="sec"><div class="num">3</div><h2>Khi nào tổng bằng vectơ-không?</h2></div>
+  <p>Điểm I nằm trên đoạn thẳng AB. Kéo thanh để di chuyển I và xem tổng IA + IB thay đổi thế nào.</p>
+  <div class="svgbox"><svg id="s3" viewBox="0 0 400 260" width="100%"></svg></div>
+  <input id="ix3" class="slider" type="range" min="-5" max="5" step="0.5" value="2">
+  <div class="readout" id="r3"></div>
+  <div class="verdict" id="v3"></div>
+  <p class="mini">Vì sao: nếu I là trung điểm AB thì hai vectơ IA và IB có cùng độ dài và ngược hướng, nên đối nhau, tổng bằng 0.</p>
+
+  <div class="ex">
+    <h3>Ví dụ của mình</h3>
+    <p>Cho tam giác ABC có trọng tâm G. Chứng minh GA + GB + GC = 0.</p>
+    <div class="reveal"><button class="btn ghost rv" data-lbl="Xem gợi ý">Xem gợi ý</button>
+      <div class="ans"><p>Gọi M là trung điểm BC. Trọng tâm G nằm trên AM với AG = 2GM. Dùng GB + GC = 2GM.</p></div></div>
+    <div class="reveal"><button class="btn ghost rv" data-lbl="Xem đáp án">Xem đáp án</button>
+      <div class="ans"><p>GB + GC = 2GM, và AG = 2GM nên GA = −2GM. Vậy GA + GB + GC = −2GM + 2GM = 0.</p></div></div>
+  </div>
+</div>
+
+<!-- 4 -->
+<div class="card">
+  <div class="sec"><div class="num">4</div><h2>Tự kiểm tra</h2></div>
+  <div class="q"><b>Câu 1.</b> Cho hình thoi ABCD có cạnh bằng 1 và góc BAD = 60°. Tính độ dài vectơ AB + AD.</div>
+  <div class="reveal"><button class="btn ghost rv" data-lbl="Xem đáp án">Xem đáp án</button>
+    <div class="ans"><p>AB + AD = AC, với C là đỉnh đối diện A. Tam giác ABD đều (AB = AD = 1, góc A = 60°) nên AC = 1·√3 = √3 vì AC là đường chéo lớn của hình thoi. Đáp số: √3.</p></div></div>
+  <div class="q" style="margin-top:14px"><b>Câu 2.</b> Cho hai vectơ a và b có độ dài bằng nhau, và a + b = 0. Hai vectơ này có quan hệ gì?</div>
+  <div class="reveal"><button class="btn ghost rv" data-lbl="Xem đáp án">Xem đáp án</button>
+    <div class="ans"><p>Chúng là hai vectơ đối nhau: cùng độ dài, ngược hướng.</p></div></div>
+  <div class="q" style="margin-top:14px"><b>Câu 3.</b> Cho ba điểm O, M, N. Viết MN theo OM và ON.</div>
+  <div class="reveal"><button class="btn ghost rv" data-lbl="Xem đáp án">Xem đáp án</button>
+    <div class="ans"><p>MN = ON − OM (quy tắc hiệu).</p></div></div>
+</div>
+
+<p class="mini" style="text-align:center">Bài 8 · Chương IV · Nội dung lý thuyết được diễn đạt lại từ SGK Toán 10 Kết nối tri thức; ví dụ và hình minh họa do mình soạn.</p>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const dec=(v,d=2)=>v.toFixed(d).replace('.',',');
+const X=x=>200+x*22, Y=y=>135-y*22;
+
+function grid(){
+  let s='';
+  for(let i=-6;i<=6;i++){ s+=`<line x1="${X(i)}" y1="${Y(-5)}" x2="${X(i)}" y2="${Y(5)}" stroke="#eeece4" stroke-width="1"/>`; }
+  for(let j=-5;j<=5;j++){ s+=`<line x1="${X(-6)}" y1="${Y(j)}" x2="${X(6)}" y2="${Y(j)}" stroke="#eeece4" stroke-width="1"/>`; }
+  s+=`<line x1="${X(-6)}" y1="${Y(0)}" x2="${X(6)}" y2="${Y(0)}" stroke="#9ca3af" stroke-width="1.5"/>`;
+  s+=`<line x1="${X(0)}" y1="${Y(-5)}" x2="${X(0)}" y2="${Y(5)}" stroke="#9ca3af" stroke-width="1.5"/>`;
+  s+=`<text x="${X(6)-4}" y="${Y(0)-6}" font-size="12" fill="#6b7280">x</text><text x="${X(0)+6}" y="${Y(5)+10}" font-size="12" fill="#6b7280">y</text><text x="${X(0)+5}" y="${Y(0)+14}" font-size="12" fill="#6b7280">O</text>`;
+  return s;
+}
+const defs=`<defs>
+  <marker id="mt" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#0f6b63"/></marker>
+  <marker id="mb" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#2563eb"/></marker>
+  <marker id="mo" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#ea580c"/></marker>
+  <marker id="mp" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#7c3aed"/></marker>
+</defs>`;
+function arrow(p,q,color,id,w=3,dash=''){
+  return `<line x1="${X(p[0])}" y1="${Y(p[1])}" x2="${X(q[0])}" y2="${Y(q[1])}" stroke="${color}" stroke-width="${w}" ${dash?`stroke-dasharray="${dash}"`:''} marker-end="url(#${id})"/>`;
+}
+
+// ---- mục 1: tổng
+function s1(){
+  const ux=+$('#ux1').value, uy=+$('#uy1').value, vx=+$('#vx1').value, vy=+$('#vy1').value;
+  $('#ux1v').textContent=ux; $('#uy1v').textContent=uy; $('#vx1v').textContent=vx; $('#vy1v').textContent=vy;
+  const wx=ux+vx, wy=uy+vy;
+  let s=defs+grid()+arrow([0,0],[ux,uy],'#0f6b63','mt',3.5)+arrow([ux,uy],[wx,wy],'#ea580c','mo',3.5,'6 4')+arrow([0,0],[wx,wy],'#7c3aed','mp',3);
+  s+=`<text x="${X(ux)+6}" y="${Y(uy)-6}" font-size="13" font-weight="700" fill="#0f6b63">u</text>`;
+  s+=`<text x="${X(wx)+6}" y="${Y(wy)-6}" font-size="13" font-weight="700" fill="#7c3aed">u + v</text>`;
+  s+=`<text x="${X(ux+vx/2)+8}" y="${Y(uy+vy/2)}" font-size="13" font-weight="700" fill="#ea580c">v</text>`;
+  $('#s1').innerHTML=s;
+  $('#r1').innerHTML=`
+    <div class="ro"><div class="k">u + v</div><div class="v">(${wx}; ${wy})</div></div>
+    <div class="ro p"><div class="k">|u + v|</div><div class="v">≈ ${dec(Math.hypot(wx,wy))}</div></div>
+    <div class="ro"><div class="k">|u|, |v|</div><div class="v">${dec(Math.hypot(ux,uy),1)} ; ${dec(Math.hypot(vx,vy),1)}</div></div>`;
+  $('#v1').innerHTML=`Tổng u + v: v được nối tiếp sau u. Độ dài tổng không bằng tổng độ dài khi u và v không cùng hướng.`;
+}
+['#ux1','#uy1','#vx1','#vy1'].forEach(s=>$(s).addEventListener('input',s1));
+
+// ---- mục 2: hiệu
+function s2(){
+  const ax=+$('#ax2').value, ay=+$('#ay2').value, bx=+$('#bx2').value, by=+$('#by2').value;
+  $('#ax2v').textContent=ax; $('#ay2v').textContent=ay; $('#bx2v').textContent=bx; $('#by2v').textContent=by;
+  const dx=ax-bx, dy=ay-by;
+  let s=defs+grid()+arrow([0,0],[ax,ay],'#0f6b63','mt',3.5)+arrow([0,0],[bx,by],'#ea580c','mo',3.5)+arrow([bx,by],[ax,ay],'#7c3aed','mp',3,'6 4');
+  s+=`<text x="${X(ax)+6}" y="${Y(ay)-6}" font-size="13" font-weight="700" fill="#0f6b63">a</text>`;
+  s+=`<text x="${X(bx)+6}" y="${Y(by)-6}" font-size="13" font-weight="700" fill="#ea580c">b</text>`;
+  s+=`<text x="${X(bx+dx/2)+8}" y="${Y(by+dy/2)}" font-size="13" font-weight="700" fill="#7c3aed">a − b</text>`;
+  $('#s2').innerHTML=s;
+  $('#r2').innerHTML=`
+    <div class="ro p"><div class="k">a − b</div><div class="v">(${dx}; ${dy})</div></div>
+    <div class="ro"><div class="k">|a − b|</div><div class="v">≈ ${dec(Math.hypot(dx,dy))}</div></div>
+    <div class="ro"><div class="k">a + b</div><div class="v">(${ax+bx}; ${ay+by})</div></div>`;
+  $('#v2').innerHTML=(dx===0&&dy===0)?'a = b, nên a − b là vectơ-không.':'Vectơ a − b đi từ đầu mút của b tới đầu mút của a.';
+}
+['#ax2','#ay2','#bx2','#by2'].forEach(s=>$(s).addEventListener('input',s2));
+
+// ---- mục 3: I trên AB
+function s3(){
+  const I=+$('#ix3').value;
+  const IA=-5-I, IB=5-I, sum=IA+IB;
+  let s=defs+grid();
+  s+=`<line x1="${X(-5)}" y1="${Y(0)}" x2="${X(5)}" y2="${Y(0)}" stroke="#2563eb" stroke-width="2"/>`;
+  s+=arrow([I,0],[-5,0],'#0f6b63','mt',3);
+  s+=arrow([I,0],[5,0],'#ea580c','mo',3);
+  s+=`<circle cx="${X(-5)}" cy="${Y(0)}" r="6" fill="#1d2330"/><text x="${X(-5)-6}" y="${Y(0)-10}" font-size="14" font-weight="700" fill="#1d2330">A</text>`;
+  s+=`<circle cx="${X(5)}" cy="${Y(0)}" r="6" fill="#1d2330"/><text x="${X(5)-4}" y="${Y(0)-10}" font-size="14" font-weight="700" fill="#1d2330">B</text>`;
+  s+=`<circle cx="${X(I)}" cy="${Y(0)}" r="6" fill="#7c3aed"/><text x="${X(I)-4}" y="${Y(0)+20}" font-size="14" font-weight="700" fill="#7c3aed">I</text>`;
+  $('#s3').innerHTML=s;
+  const f=v=>dec(v,1);
+  $('#r3').innerHTML=`
+    <div class="ro"><div class="k">vectơ IA</div><div class="v">${f(IA)}</div></div>
+    <div class="ro"><div class="k">vectơ IB</div><div class="v">${f(IB)}</div></div>
+    <div class="ro p"><div class="k">IA + IB</div><div class="v">${f(sum)}</div></div>`;
+  $('#v3').innerHTML=(Math.abs(I)<1e-9)?'I là trung điểm AB: IA + IB = 0 (hai vectơ đối nhau).':'I không là trung điểm: IA + IB khác 0.';
+}
+$('#ix3').addEventListener('input',s3);
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.rv'); if(!b)return;
+  const box=b.parentElement.querySelector('.ans');
+  const open=box.classList.toggle('show');
+  b.textContent=open?'Ẩn':b.dataset.lbl;
+});
+
+s1(); s2(); s3();
+</script>
+</body>
+</html>

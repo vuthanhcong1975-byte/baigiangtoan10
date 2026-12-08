@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 3. Bất phương trình bậc nhất hai ẩn (theo SGK KNTT)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f5f1; --card:#fff; --ink:#1c2230; --muted:#5f6675; --line:#e3e0d7;
+  --accent:#0f6b63; --accent-bg:#e6f2f0;
+  --T:#15803d; --Tbg:#dcf5e4; --F:#b42318; --Fbg:#fde4e1; --warn:#b7791f; --warnbg:#fdf3dc;
+  --font:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.55}
+.wrap{max-width:900px;margin:0 auto;padding:18px 14px 56px}
+h1{font-size:clamp(1.5rem,4vw,2.1rem);margin:4px 0 2px;font-weight:800}
+.sub{color:var(--muted);margin:0 0 14px}
+section.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}
+.step-h{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.num{flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:grid;place-items:center}
+.step-h h2{margin:0;font-size:1.15rem}
+.def{background:#faf9f5;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+.def b{color:var(--accent)}
+.hook{background:var(--accent-bg);border-left:4px solid var(--accent);padding:8px 12px;border-radius:0 10px 10px 0;margin:10px 0;font-size:.96rem}
+.trap{background:var(--warnbg);border-left:4px solid var(--warn);padding:8px 12px;border-radius:0 10px 10px 0;margin:10px 0;font-size:.96rem}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.btn{font:inherit;font-weight:700;padding:9px 14px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer}
+.btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:focus-visible,input[type=range]:focus-visible{outline:3px solid #7fb9b3;outline-offset:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){.grid2{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.sym{font-family:"Cambria Math","STIX Two Math",serif;font-size:1.06em}
+.muted{color:var(--muted);font-size:.92rem}
+.lamp{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-weight:800}
+.lamp.T{background:var(--Tbg);color:var(--T)}
+.lamp.F{background:var(--Fbg);color:var(--F)}
+.lamp i{width:12px;height:12px;border-radius:50%;background:currentColor;display:inline-block}
+.verdict{min-height:2.4em;padding:10px 12px;border-radius:10px;background:#f3f1ea;font-size:.96rem;margin-top:8px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.big{font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums}
+.ref{margin-top:10px;border:1px dashed var(--line);border-radius:12px;padding:8px 12px;background:#fcfcfa}
+.ref summary{cursor:pointer;color:var(--muted);font-size:.92rem;font-weight:600}
+.ref p{margin:6px 0;font-size:.92rem;color:var(--muted)}
+.plane{width:100%;max-width:460px;display:block;margin:8px auto;background:#fff;border:1px solid var(--line);border-radius:12px}
+.pill{display:inline-block;padding:7px 12px;border-radius:999px;border:2px solid var(--line);background:#fff;font-weight:700;cursor:pointer;font:inherit;margin:3px}
+.pill.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.reveal{font:inherit;font-weight:700;font-size:.92rem;padding:7px 12px;border-radius:10px;border:1px solid var(--accent);background:#fff;color:var(--accent);cursor:pointer;margin-top:6px}
+.ans{margin-top:8px;padding:10px 12px;border-radius:10px;background:#f3f1ea;font-size:.95rem}
+.ans[hidden]{display:none}
+.item{padding:10px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+footer{margin-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Bài 3. Bất phương trình bậc nhất hai ẩn</h1>
+<p class="sub">Chương II · Bất phương trình và hệ bất phương trình bậc nhất hai ẩn · Lý thuyết theo SGK Toán 10 Kết nối tri thức, tập một, trang 22–25</p>
+
+<!-- 1 -->
+<section class="step">
+  <div class="step-h"><div class="num">1</div><h2>Bất phương trình bậc nhất hai ẩn</h2></div>
+  <div class="def">Bất phương trình bậc nhất hai ẩn x, y có dạng <span class="sym">ax + by ≤ c</span> (có thể là ≥, &lt;, &gt;), trong đó a, b, c là số thực đã cho, a và b không đồng thời bằng 0.</div>
+  <div class="item"><b>Ví dụ.</b> Câu nào là bất phương trình bậc nhất hai ẩn?
+    <p class="muted">A. 2x + 5y ≥ 1 &nbsp;&nbsp; B. x² + 3y &lt; 1 &nbsp;&nbsp; C. x/2 + y ≤ 3 &nbsp;&nbsp; D. √x + y &gt; 0</p>
+    <button class="reveal" data-rv="r1">Xem đáp án</button>
+    <div class="ans" id="r1" hidden>A và C là bất phương trình bậc nhất hai ẩn. B không phải vì có x². D không phải vì có √x.</div>
+  </div>
+  <div class="trap">Bẫy: a = 0 vẫn được, miễn là b ≠ 0. Ví dụ y ≤ 1 vẫn là bất phương trình bậc nhất hai ẩn.</div>
+</section>
+
+<!-- 2 -->
+<section class="step">
+  <div class="step-h"><div class="num">2</div><h2>Nghiệm của bất phương trình</h2></div>
+  <div class="def">Cặp số (x<sub>0</sub>; y<sub>0</sub>) là một <b>nghiệm</b> nếu khi thay x = x<sub>0</sub>, y = y<sub>0</sub> thì bất đẳng thức đúng.</div>
+  <p class="muted">Thử với bất phương trình 3x + y ≤ 6. Kéo thanh để chọn x và y.</p>
+  <div class="grid2">
+    <div><span class="muted">x =</span> <span class="big" id="xv">0</span><input type="range" id="xs" min="-2" max="4" step="1" value="0"></div>
+    <div><span class="muted">y =</span> <span class="big" id="yv">0</span><input type="range" id="ys" min="-2" max="8" step="1" value="0"></div>
+  </div>
+  <div class="row"><span class="lamp" id="nL"></span></div>
+  <div class="verdict" id="nV"></div>
+  <div class="hook">Bất phương trình bậc nhất hai ẩn luôn có vô số nghiệm.</div>
+</section>
+
+<!-- 3 -->
+<section class="step">
+  <div class="step-h"><div class="num">3</div><h2>Miền nghiệm trên mặt phẳng tọa độ</h2></div>
+  <div class="def">Đường thẳng <span class="sym">ax + by = c</span> chia mặt phẳng thành hai nửa mặt phẳng. Tập các điểm có tọa độ là nghiệm của bất phương trình gọi là <b>miền nghiệm</b>.</div>
+  <div class="def">Nửa mặt phẳng là miền nghiệm của <span class="sym">ax + by ≤ c</span> gồm cả bờ là đường thẳng (vẽ nét liền). Với &lt; hoặc &gt;, bờ không thuộc miền nghiệm (vẽ nét đứt).</div>
+  <p class="muted">Chọn một bất phương trình để xem miền nghiệm. Các chấm xanh là điểm nguyên thuộc miền nghiệm.</p>
+  <div class="row" id="presets"></div>
+  <div id="planeBox"></div>
+  <div class="verdict" id="planeV"></div>
+  <details class="ref"><summary>Các bước vẽ miền nghiệm (SGK)</summary>
+    <p>1. Vẽ đường thẳng d: ax + by = c.</p>
+    <p>2. Lấy một điểm M<sub>0</sub> không thuộc d (nếu c ≠ 0 thì chọn gốc O; nếu c = 0 thì chọn (1; 0)).</p>
+    <p>3. Thay tọa độ M<sub>0</sub> vào vế trái. Nếu thỏa mãn bất phương trình thì nửa mặt phẳng chứa M<sub>0</sub> là miền nghiệm, còn không thì nửa còn lại là miền nghiệm.</p>
+  </details>
+  <div class="trap">Bẫy: không cần vẽ đúng cả hình. Chỉ cần thử một điểm không nằm trên đường thẳng là đủ để biết phía nào là miền nghiệm.</div>
+</section>
+
+<!-- 4 -->
+<section class="step">
+  <div class="step-h"><div class="num">4</div><h2>Vận dụng: cửa hàng bánh</h2></div>
+  <p class="muted">Cửa hàng bán bánh loại A giá 20 nghìn đồng và bánh loại B giá 35 nghìn đồng. Gọi x là số bánh A bán được, y là số bánh B. Cửa hàng cần thu ít nhất 700 nghìn đồng, tức là <span class="sym">20x + 35y ≥ 700</span>.</p>
+  <div class="grid2">
+    <div><span class="muted">Bánh A (x) =</span> <span class="big" id="sx">0</span><input type="range" id="sxs" min="0" max="40" step="1" value="10"></div>
+    <div><span class="muted">Bánh B (y) =</span> <span class="big" id="sy">0</span><input type="range" id="sys" min="0" max="25" step="1" value="10"></div>
+  </div>
+  <div id="shopBox"></div>
+  <div class="row"><span class="lamp" id="shopL"></span></div>
+  <div class="verdict" id="shopV"></div>
+  <div class="hook">Miền nghiệm là nửa mặt phẳng ở phía trên đường 20x + 35y = 700. Chỉ những cặp (x; y) nguyên nằm trong miền này mới đạt yêu cầu.</div>
+</section>
+
+<section class="step">
+  <div class="step-h"><div class="num">✓</div><h2>Tóm tắt</h2></div>
+  <div class="grid2">
+    <div class="card"><b>Dạng</b><p class="muted">ax + by ≤ c (hoặc ≥, &lt;, &gt;), a và b không đồng thời bằng 0.</p></div>
+    <div class="card"><b>Nghiệm</b><p class="muted">Cặp (x<sub>0</sub>; y<sub>0</sub>) làm bất đẳng thức đúng.</p></div>
+    <div class="card"><b>Bờ</b><p class="muted">Đường thẳng ax + by = c. Nét liền nếu có dấu bằng, nét đứt nếu không.</p></div>
+    <div class="card"><b>Thử điểm</b><p class="muted">Thử một điểm không thuộc bờ để chọn nửa mặt phẳng là miền nghiệm.</p></div>
+  </div>
+</section>
+
+<footer class="muted">Lý thuyết theo SGK Toán 10 Kết nối tri thức, tập một, trang 22–25. Ví dụ và hình minh họa do mình soạn. Bài tập cuối bài và phần hệ bất phương trình chưa đưa vào trang này.</footer>
+</div>
+
+<script>
+// ---- 1. Đáp án
+document.querySelectorAll(".reveal").forEach(b=>b.addEventListener("click",()=>{
+  const el=document.getElementById(b.dataset.rv); el.hidden=!el.hidden;
+  if(!b.dataset.lbl) b.dataset.lbl=b.textContent;
+  b.textContent = el.hidden ? b.dataset.lbl : "Ẩn";
+}));
+
+// ---- 2. Nghiệm: 3x + y ≤ 6
+const xs=document.getElementById("xs"), ys=document.getElementById("ys");
+function renderNghiem(){
+  const x=+xs.value, y=+ys.value;
+  document.getElementById("xv").textContent=x;
+  document.getElementById("yv").textContent=y;
+  const v=3*x+y, ok=v<=6;
+  const L=document.getElementById("nL");
+  L.className="lamp "+(ok?"T":"F");
+  L.innerHTML=`<i></i>3·${x} + ${y} = ${v} ${ok?"≤":">"} 6: ${ok?"Đúng":"Sai"}`;
+  document.getElementById("nV").innerHTML = ok
+    ? `(${x}; ${y}) <b>là một nghiệm</b> của bất phương trình.`
+    : `(${x}; ${y}) <b>không phải nghiệm</b>. Thử cặp khác.`;
+}
+xs.addEventListener("input",renderNghiem); ys.addEventListener("input",renderNghiem); renderNghiem();
+
+// ---- 3. Vẽ miền nghiệm
+function satisfies(a,b,c,op,x,y){
+  const v=a*x+b*y;
+  if(op==="≤") return v<=c+1e-9;
+  if(op==="<") return v<c-1e-9;
+  if(op==="≥") return v>=c-1e-9;
+  return v>c+1e-9;
+}
+function plane(a,b,c,op,xmin,xmax,ymin,ymax,step){
+  const W=460,H=340,pad=34;
+  const sx=x=>pad+(x-xmin)/(xmax-xmin)*(W-2*pad);
+  const sy=y=>H-pad-(y-ymin)/(ymax-ymin)*(H-2*pad);
+  let out=`<svg viewBox="0 0 ${W} ${H}" class="plane" role="img" aria-label="Miền nghiệm">`;
+  for(let x=Math.ceil(xmin);x<=xmax;x+=1) out+=`<line x1="${sx(x)}" y1="${sy(ymin)}" x2="${sx(x)}" y2="${sy(ymax)}" stroke="#eeece5"/>`;
+  for(let y=Math.ceil(ymin);y<=ymax;y+=1) out+=`<line x1="${sx(xmin)}" y1="${sy(y)}" x2="${sx(xmax)}" y2="${sy(y)}" stroke="#eeece5"/>`;
+  if(xmin<=0&&xmax>=0) out+=`<line x1="${sx(0)}" y1="${sy(ymin)}" x2="${sx(0)}" y2="${sy(ymax)}" stroke="#9aa0ab"/>`;
+  if(ymin<=0&&ymax>=0) out+=`<line x1="${sx(xmin)}" y1="${sy(0)}" x2="${sx(xmax)}" y2="${sy(0)}" stroke="#9aa0ab"/>`;
+  for(let x=Math.ceil(xmin);x<=xmax;x+=step) for(let y=Math.ceil(ymin);y<=ymax;y+=step){
+    const ok=satisfies(a,b,c,op,x,y);
+    out+=`<circle cx="${sx(x)}" cy="${sy(y)}" r="${ok?4:2.5}" fill="${ok?'#15803d':'#c9c6bd'}"/>`;
+  }
+  let x1,y1,x2,y2;
+  if(b!==0){ x1=xmin; y1=(c-a*xmin)/b; x2=xmax; y2=(c-a*xmax)/b; }
+  else { x1=x2=c/a; y1=ymin; y2=ymax; }
+  const dash=(op==="<"||op===">")?' stroke-dasharray="7 5"':'';
+  out+=`<line x1="${sx(x1)}" y1="${sy(y1)}" x2="${sx(x2)}" y2="${sy(y2)}" stroke="#b42318" stroke-width="2.5"${dash}/>`;
+  out+=`<text x="${W-pad}" y="${pad-10}" text-anchor="end" font-size="14" font-weight="700" fill="#1c2230">x</text>`;
+  out+=`<text x="${sx(0)+6}" y="${pad}" font-size="14" font-weight="700" fill="#1c2230">y</text>`;
+  out+=`</svg>`;
+  return out;
+}
+const PRESETS=[
+  {label:"x + y ≥ 2", a:1,b:1,c:2,op:"≥"},
+  {label:"2x − y < 4", a:2,b:-1,c:4,op:"<"},
+  {label:"y ≤ 1", a:0,b:1,c:1,op:"≤"},
+  {label:"x > 0", a:1,b:0,c:0,op:">"}
+];
+let pi=0;
+function renderPreset(){
+  const p=PRESETS[pi];
+  document.getElementById("presets").innerHTML=PRESETS.map((q,i)=>`<button class="pill ${i===pi?"on":""}" data-p="${i}">${q.label}</button>`).join("");
+  document.getElementById("planeBox").innerHTML=plane(p.a,p.b,p.c,p.op,-5,5,-5,5,1);
+  const M=p.c===0?[1,0]:[0,0];
+  const val=p.a*M[0]+p.b*M[1];
+  const pass=satisfies(p.a,p.b,p.c,p.op,M[0],M[1]);
+  document.getElementById("planeV").innerHTML =
+    `Thử điểm M<sub>0</sub>(${M[0]}; ${M[1]}): ${p.a}·${M[0]} + ${p.b}·${M[1]} = ${val}. ${pass?"Thỏa mãn":"Không thỏa mãn"} ${p.label}, nên nửa mặt phẳng ${pass?"chứa":"không chứa"} M<sub>0</sub> là miền nghiệm. ${(p.op==="<"||p.op===">")?"Bờ là nét đứt, không thuộc miền nghiệm.":"Bờ là nét liền, thuộc miền nghiệm."}`;
+}
+document.getElementById("presets").addEventListener("click",e=>{const b=e.target.closest("[data-p]"); if(b){pi=+b.dataset.p; renderPreset();}});
+renderPreset();
+
+// ---- 4. Cửa hàng bánh: 20x + 35y ≥ 700
+const sxs=document.getElementById("sxs"), sys=document.getElementById("sys");
+function renderShop(){
+  const x=+sxs.value, y=+sys.value;
+  document.getElementById("sx").textContent=x;
+  document.getElementById("sy").textContent=y;
+  document.getElementById("shopBox").innerHTML=plane(20,35,700,"≥",0,40,0,25,1);
+  const v=20*x+35*y, ok=v>=700;
+  const L=document.getElementById("shopL");
+  L.className="lamp "+(ok?"T":"F");
+  L.innerHTML=`<i></i>20·${x} + 35·${y} = ${v} ${ok?"≥":"<"} 700: ${ok?"Đạt":"Chưa đạt"}`;
+  document.getElementById("shopV").innerHTML = ok
+    ? `Bán ${x} bánh A và ${y} bánh B thì thu ${v} nghìn, <b>đạt yêu cầu</b>.`
+    : `Bán ${x} bánh A và ${y} bánh B chỉ thu ${v} nghìn, <b>chưa đạt</b>. Thử tăng số bánh.`;
+}
+sxs.addEventListener("input",renderShop); sys.addEventListener("input",renderShop); renderShop();
+</script>
+</body>
+</html>

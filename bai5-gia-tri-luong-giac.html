@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 5 · Giá trị lượng giác của góc từ 0° đến 180°</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1d2330;--mute:#6b7280;--line:#e4e1d8;--accent:#0f6b63;--accent2:#e8f3f1;--T:#15803d;--F:#b91c1c;--A:#2563eb;--B:#ea580c;--warn:#fff7e0;--warnb:#f0b429;--hook:#eaf7ef;--hookb:#34a36a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.6;font-size:16px}
+.wrap{max-width:780px;margin:0 auto;padding:28px 18px 60px}
+header{margin-bottom:22px}
+.tag{display:inline-block;background:var(--accent);color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;letter-spacing:.3px}
+h1{font-size:26px;margin:10px 0 6px;line-height:1.25}
+.sub{color:var(--mute);margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.sec{display:flex;gap:12px;align-items:center;margin:0 0 12px}
+.num{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.sec h2{font-size:19px;margin:0;line-height:1.3}
+p{margin:8px 0}
+.hook{background:var(--hook);border-left:4px solid var(--hookb);border-radius:10px;padding:12px 14px;margin:12px 0}
+.trap{background:var(--warn);border-left:4px solid var(--warnb);border-radius:10px;padding:12px 14px;margin:12px 0}
+.def{background:var(--accent2);border-radius:10px;padding:12px 14px;margin:12px 0}
+.def b{color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;font:inherit;cursor:pointer;min-width:64px;text-align:center}
+.chip.on{border-color:var(--accent);background:var(--accent2)}
+.btn{border:0;background:var(--accent);color:#fff;font:inherit;font-weight:600;border-radius:10px;padding:9px 14px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--accent);border:1.5px solid var(--accent)}
+.slider{width:100%;accent-color:var(--accent)}
+.readout{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.ro{border-radius:12px;padding:10px;text-align:center;background:#fafaf7;border:1px solid var(--line)}
+.ro .k{font-size:13px;color:var(--mute)}
+.ro .v{font-size:18px;font-weight:700;margin-top:2px}
+.ro.s{border-color:#93c5fd}.ro.c{border-color:#fdba74}
+.ro .v.und{font-size:14px;color:var(--F);font-weight:600}
+.big{font-size:20px;font-weight:700;text-align:center;margin:6px 0 0}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 6px;text-align:center}
+th{background:#faf9f5}
+table.vt{max-width:460px;margin:10px auto;font-size:15px}
+table.vt td:first-child,table.vt th:first-child{font-weight:700;width:22%}
+.ok-t{color:var(--T);font-weight:700}
+.reveal{margin-top:10px}
+.ans{display:none;background:#fafaf7;border:1px dashed #cfcab9;border-radius:10px;padding:12px;margin-top:8px}
+.ans.show{display:block}
+.q{margin:6px 0}
+.svgbox{background:#fff;border-radius:12px;border:1px solid var(--line);padding:8px}
+svg text{font-family:"Be Vietnam Pro",sans-serif}
+.mini{font-size:14px;color:var(--mute)}
+.ex{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;background:#fcfcfa}
+.ex h3{margin:0 0 6px;font-size:16px;color:var(--accent)}
+@media (max-width:560px){.readout{grid-template-columns:repeat(2,1fr)}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="tag">Chương III · Hệ thức lượng trong tam giác</span>
+  <h1>Bài 5. Giá trị lượng giác của góc từ 0° đến 180°</h1>
+  <p class="sub">Lớp 9 chỉ dùng sin, cos, tan, cot cho góc nhọn. Bài này mở rộng cho mọi góc từ 0° đến 180°.</p>
+</header>
+
+<div class="hook"><b>Vì sao cần mở rộng?</b> Các bài toán như khoảng cách, lực, hay hướng bay thường tạo góc tù (lớn hơn 90°). Nếu chỉ dùng tam giác vuông thì không đủ, nên ta cần một định nghĩa khác: dựa vào một điểm trên nửa đường tròn đơn vị.</div>
+
+<!-- 1 -->
+<div class="card">
+  <div class="sec"><div class="num">1</div><h2>Định nghĩa: đọc giá trị từ nửa đường tròn đơn vị</h2></div>
+  <p>Vẽ nửa đường tròn tâm O bán kính 1 nằm phía trên trục hoành. Với mỗi góc α (0° ≤ α ≤ 180°), lấy điểm M trên nửa đường tròn sao cho góc xOM = α. Khi M có tọa độ (x₀; y₀):</p>
+  <div class="def">
+    <div>• <b>sin α</b> = tung độ y₀ &nbsp;·&nbsp; <b>cos α</b> = hoành độ x₀</div>
+    <div>• <b>tan α</b> = y₀ / x₀ (khi α ≠ 90°) &nbsp;·&nbsp; <b>cot α</b> = x₀ / y₀ (khi α ≠ 0° và α ≠ 180°)</div>
+  </div>
+  <p class="mini">Kéo thanh bên dưới để đổi góc α và quan sát điểm M di chuyển.</p>
+
+  <div class="svgbox"><svg id="plane" viewBox="0 0 400 230" width="100%"></svg></div>
+  <input id="ang" class="slider" type="range" min="0" max="180" step="1" value="60">
+  <div class="row" id="presets"></div>
+  <div class="big" id="angLabel"></div>
+  <div class="readout" id="readout"></div>
+
+  <div class="hook" style="margin-top:14px"><b>Quan sát:</b> M luôn nằm trên nửa đường tròn nên tung độ y₀ ≥ 0. Vì vậy <b>sin α luôn không âm</b>. Hoành độ x₀ dương khi M nằm bên phải (α &lt; 90°), âm khi M nằm bên trái (α &gt; 90°), nên <b>cos α</b> đổi dấu tại 90°.</div>
+  <div class="trap"><b>Lưu ý:</b> tan α không xác định tại 90° vì khi đó x₀ = 0 và ta phải chia cho 0. Tương tự cot α không xác định tại 0° và 180° vì khi đó y₀ = 0.</div>
+</div>
+
+<!-- 2 -->
+<div class="card">
+  <div class="sec"><div class="num">2</div><h2>Bảng giá trị lượng giác của các góc đặc biệt</h2></div>
+  <p>Bảng dưới đây ghi lại các giá trị cần nhớ. Ô “không xác định” là những chỗ có phép chia cho 0.</p>
+  <table class="vt">
+    <tr><th>α</th><th>sin α</th><th>cos α</th><th>tan α</th><th>cot α</th></tr>
+    <tr><td>0°</td><td>0</td><td>1</td><td>0</td><td>không xác định</td></tr>
+    <tr><td>30°</td><td>1/2</td><td>√3/2</td><td>√3/3</td><td>√3</td></tr>
+    <tr><td>45°</td><td>√2/2</td><td>√2/2</td><td>1</td><td>1</td></tr>
+    <tr><td>60°</td><td>√3/2</td><td>1/2</td><td>√3</td><td>√3/3</td></tr>
+    <tr><td>90°</td><td>1</td><td>0</td><td>không xác định</td><td>0</td></tr>
+    <tr><td>120°</td><td>√3/2</td><td>−1/2</td><td>−√3</td><td>−√3/3</td></tr>
+    <tr><td>135°</td><td>√2/2</td><td>−√2/2</td><td>−1</td><td>−1</td></tr>
+    <tr><td>150°</td><td>1/2</td><td>−√3/2</td><td>−√3/3</td><td>−√3</td></tr>
+    <tr><td>180°</td><td>0</td><td>−1</td><td>0</td><td>không xác định</td></tr>
+  </table>
+  <p class="mini">Mẹo nhớ: sin tăng từ 0 lên 1 rồi giảm về 0. cos giảm từ 1 xuống −1 theo chiều tăng của góc.</p>
+</div>
+
+<!-- 3 -->
+<div class="card">
+  <div class="sec"><div class="num">3</div><h2>Hai góc bù nhau: α và 180° − α</h2></div>
+  <p>Hai góc bù nhau có tổng bằng 180°. Đặt điểm M ứng với α và điểm M′ ứng với 180° − α: M′ đối xứng với M qua trục tung. Vì vậy:</p>
+  <div class="def">
+    <div>• sin(180° − α) = sin α</div>
+    <div>• cos(180° − α) = −cos α</div>
+    <div>• tan(180° − α) = −tan α &nbsp;(α ≠ 90°)</div>
+    <div>• cot(180° − α) = −cot α &nbsp;(0° &lt; α &lt; 180°)</div>
+  </div>
+  <p class="mini">Kiểm tra bằng số: kéo thanh để thử một góc bất kỳ.</p>
+  <input id="ang2" class="slider" type="range" min="1" max="179" step="1" value="30">
+  <div id="bu"></div>
+
+  <div class="ex">
+    <h3>Ví dụ của mình: tính nhanh không dùng máy</h3>
+    <p>Tính P = sin 150° + cos 120° − tan 135°.</p>
+    <div class="reveal"><button class="btn ghost rv" data-lbl="Xem gợi ý">Xem gợi ý</button>
+      <div class="ans"><p>Đưa mọi góc về góc nhọn bằng công thức bù: sin 150° = sin 30° = 1/2; cos 120° = −cos 60° = −1/2; tan 135° = −tan 45° = −1.</p></div></div>
+    <div class="reveal"><button class="btn ghost rv" data-lbl="Xem đáp án">Xem đáp án</button>
+      <div class="ans"><p>P = 1/2 + (−1/2) − (−1) = <b>1</b>.</p></div></div>
+  </div>
+</div>
+
+<!-- 4 -->
+<div class="card">
+  <div class="sec"><div class="num">4</div><h2>Tính sin, cos, tan, cot bằng máy tính cầm tay</h2></div>
+  <p>Trước khi bấm, hãy đặt máy về <b>đơn vị độ</b> (DEG). Ví dụ: sin 48°50′40″ ≈ 0,753 và cos 112°12′45″ ≈ −0,378. Với tan 15° máy cho khoảng 0,268, tức đúng bằng 2 − √3.</p>
+  <div class="hook"><b>Tìm góc khi biết giá trị lượng giác.</b> Máy chỉ trả về góc trong khoảng 0° đến 90° khi bấm sin⁻¹, cos⁻¹ hoặc tan⁻¹. Với góc từ 0° đến 180°, cần có thêm một đáp án nữa.</div>
+  <p class="mini">Kéo thanh để chọn giá trị sin x, hai điểm M₁ và M₂ hiện lên đối xứng nhau qua trục tung.</p>
+  <div class="svgbox"><svg id="trapSvg" viewBox="0 0 400 230" width="100%"></svg></div>
+  <input id="trapK" class="slider" type="range" min="1" max="100" step="1" value="35">
+  <div class="big" id="trapTxt"></div>
+  <div class="trap"><b>Bẫy hay gặp:</b> sin x = 0,3456 có hai nghiệm trong [0°; 180°]: x₁ ≈ 20°13′ và x₂ = 180° − x₁ ≈ 159°47′. Vì sin α không đổi khi đổi α thành 180° − α, không thể chỉ nhận đáp án của máy.</div>
+
+  <div class="ex">
+    <h3>Ví dụ của mình: đọc ngược giá trị</h3>
+    <p>Biết cos α = −0,6 với 0° ≤ α ≤ 180°. Tìm sin α, tan α và cot α.</p>
+    <div class="reveal"><button class="btn ghost rv" data-lbl="Xem gợi ý">Xem gợi ý</button>
+      <div class="ans"><p>Dùng sin²α + cos²α = 1 và nhớ rằng sin α ≥ 0 trên đoạn [0°; 180°].</p></div></div>
+    <div class="reveal"><button class="btn ghost rv" data-lbl="Xem đáp án">Xem đáp án</button>
+      <div class="ans"><p>sin α = √(1 − 0,36) = 0,8. Khi đó tan α = 0,8 / (−0,6) = −4/3 và cot α = −3/4.</p></div></div>
+  </div>
+</div>
+
+<!-- 5 -->
+<div class="card">
+  <div class="sec"><div class="num">5</div><h2>Ví dụ có tham số: biết sin, tìm cos và tan</h2></div>
+  <div class="svgbox"><svg id="sinSvg" viewBox="0 0 400 230" width="100%"></svg></div>
+  <input id="sinK" class="slider" type="range" min="5" max="99" step="1" value="33">
+  <div class="big" id="sinTxt"></div>
+  <p class="mini">Kéo thanh để chọn sin α. Vì α là góc tù (90° &lt; α &lt; 180°) nên mỗi giá trị sin chỉ ứng với đúng một điểm M.</p>
+  <div class="ex">
+    <h3>Ví dụ của mình</h3>
+    <p>Cho sin α = 1/3 với 90° &lt; α &lt; 180°. Tìm cos α và tan α.</p>
+    <div class="reveal"><button class="btn ghost rv" data-lbl="Xem gợi ý">Xem gợi ý</button>
+      <div class="ans"><p>Vì α là góc tù nên cos α &lt; 0. Dùng cos²α = 1 − sin²α rồi chọn dấu âm.</p></div></div>
+    <div class="reveal"><button class="btn ghost rv" data-lbl="Xem đáp án">Xem đáp án</button>
+      <div class="ans"><p>cos α = −√(1 − 1/9) = −2√2/3. Khi đó tan α = (1/3) : (−2√2/3) = −√2/4.</p></div></div>
+  </div>
+</div>
+
+<!-- 6 -->
+<div class="card">
+  <div class="sec"><div class="num">6</div><h2>Tự kiểm tra</h2></div>
+  <div class="q"><b>Câu 1.</b> Biết cos α = −1/2 với 0° ≤ α ≤ 180°. Góc α bằng bao nhiêu?</div>
+  <div class="reveal"><button class="btn ghost rv" data-lbl="Xem đáp án">Xem đáp án</button>
+    <div class="ans"><p>α = 120°, vì cos 120° = −cos 60° = −1/2 và chỉ có một góc trong nửa đường tròn có cos bằng giá trị này.</p></div></div>
+  <div class="q" style="margin-top:14px"><b>Câu 2.</b> Vì sao tan 90° không xác định?</div>
+  <div class="reveal"><button class="btn ghost rv" data-lbl="Xem đáp án">Xem đáp án</button>
+    <div class="ans"><p>Tại 90° điểm M có hoành độ x₀ = 0, mà tan α = y₀ / x₀ cần chia cho x₀. Phép chia cho 0 không có nghĩa.</p></div></div>
+  <div class="q" style="margin-top:14px"><b>Câu 3.</b> Với α = 135°, tính sin α + cos α.</div>
+  <div class="reveal"><button class="btn ghost rv" data-lbl="Xem đáp án">Xem đáp án</button>
+    <div class="ans"><p>sin 135° = √2/2 và cos 135° = −√2/2, nên tổng bằng 0.</p></div></div>
+</div>
+
+<p class="mini" style="text-align:center">Bài 5 · Chương III · Nội dung lý thuyết được diễn đạt lại từ SGK Toán 10 Kết nối tri thức; ví dụ và hình minh họa do mình soạn.</p>
+</div>
+
+<script>
+const EXACT={
+ 0:{s:'0',c:'1',t:'0'},
+ 30:{s:'1/2',c:'√3/2',t:'√3/3'},
+ 45:{s:'√2/2',c:'√2/2',t:'1'},
+ 60:{s:'√3/2',c:'1/2',t:'√3'},
+ 90:{s:'1',c:'0'},
+ 120:{s:'√3/2',c:'−1/2',t:'−√3'},
+ 135:{s:'√2/2',c:'−√2/2',t:'−1'},
+ 150:{s:'1/2',c:'−√3/2',t:'−√3/3'},
+ 180:{s:'0',c:'−1'}
+};
+const PRESETS=[0,30,45,60,90,120,135,150,180];
+const $=s=>document.querySelector(s);
+const rad=a=>a*Math.PI/180;
+const EPS=1e-9;
+function coords(a){
+  let x=Math.cos(rad(a)), y=Math.sin(rad(a));
+  if(Math.abs(x)<EPS)x=0; if(Math.abs(y)<EPS)y=0;
+  return {x,y};
+}
+function vals(a){
+  const {x,y}=coords(a);
+  const s=y, c=x;
+  const t=(x===0)?null:y/x;
+  const k=(y===0)?null:x/y;
+  return {s,c,t,k};
+}
+function dec(v){
+  return (Math.round(v*1000)/1000).toString().replace('.',',');
+}
+function show(v,key,a){
+  if(v===null) return {txt:'không xác định',und:true};
+  if(EXACT[a]&&EXACT[a][key]!==undefined) return {txt:EXACT[a][key],und:false};
+  return {txt:'≈ '+dec(v),und:false};
+}
+let A=60;
+function renderPlane(){
+  const {x,y}=coords(A);
+  const cx=200,cy=200,R=160;
+  const mx=cx+R*x, my=cy-R*y;
+  const arcX=cx+40*x, arcY=cy-40*y;
+  const svg=`
+  <path d="M40 200 A160 160 0 0 1 360 200" fill="none" stroke="#c9c6bb" stroke-width="2"/>
+  <line x1="30" y1="200" x2="372" y2="200" stroke="#9ca3af" stroke-width="1.5"/>
+  <line x1="200" y1="200" x2="200" y2="26" stroke="#9ca3af" stroke-width="1.5"/>
+  <text x="366" y="216" font-size="13" fill="#6b7280">x</text>
+  <text x="206" y="34" font-size="13" fill="#6b7280">y</text>
+  <text x="188" y="214" font-size="13" fill="#6b7280">O</text>
+  <text x="352" y="216" font-size="12" fill="#6b7280">1</text>
+  <text x="192" y="52" font-size="12" fill="#6b7280">1</text>
+  <line x1="${mx}" y1="${my}" x2="${mx}" y2="200" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 4"/>
+  <line x1="${mx}" y1="${my}" x2="200" y2="${my}" stroke="#ea580c" stroke-width="2" stroke-dasharray="5 4"/>
+  <line x1="200" y1="200" x2="${mx}" y2="${my}" stroke="#0f6b63" stroke-width="3"/>
+  ${A>0&&A<180?`<path d="M ${cx+40} ${cy} A 40 40 0 0 0 ${arcX} ${arcY}" fill="none" stroke="#0f6b63" stroke-width="1.5"/>`:''}
+  <text x="${cx+48}" y="${cy-8}" font-size="14" fill="#0f6b63" font-weight="700">α</text>
+  <circle cx="${mx}" cy="${my}" r="6.5" fill="#0f6b63"/>
+  <text x="${mx+8}" y="${my-8}" font-size="14" fill="#1d2330" font-weight="700">M(${dec(x)}; ${dec(y)})</text>
+  <text x="${(mx+200)/2-22}" y="216" font-size="12" fill="#2563eb" font-weight="600">cos α</text>
+  <text x="206" y="${(my+200)/2+4}" font-size="12" fill="#ea580c" font-weight="600">sin α</text>
+  `;
+  $('#plane').innerHTML=svg;
+  $('#angLabel').innerHTML=`α = ${A}°`;
+  const v=vals(A);
+  const sS=show(v.s,'s',A), cS=show(v.c,'c',A), tS=show(v.t,'t',A), kS=show(v.k,'k',A);
+  $('#readout').innerHTML=`
+    <div class="ro s"><div class="k">sin α</div><div class="v">${sS.txt}</div></div>
+    <div class="ro c"><div class="k">cos α</div><div class="v">${cS.txt}</div></div>
+    <div class="ro"><div class="k">tan α</div><div class="v ${tS.und?'und':''}">${tS.txt}</div></div>
+    <div class="ro"><div class="k">cot α</div><div class="v ${kS.und?'und':''}">${kS.txt}</div></div>`;
+  document.querySelectorAll('#presets .chip').forEach(b=>b.classList.toggle('on',+b.dataset.a===A));
+}
+function buildPresets(){
+  $('#presets').innerHTML=PRESETS.map(a=>`<button class="chip" data-a="${a}">${a}°</button>`).join('');
+}
+$('#presets').addEventListener('click',e=>{
+  const b=e.target.closest('.chip'); if(!b)return;
+  A=+b.dataset.a; $('#ang').value=A; renderPlane();
+});
+$('#ang').addEventListener('input',e=>{A=+e.target.value; renderPlane();});
+
+function renderBu(){
+  const a=+$('#ang2').value, b=180-a;
+  const v1=vals(a), v2=vals(b);
+  const eq=(p,q)=>p===null&&q===null?true:(p!==null&&q!==null&&Math.abs(p-q)<1e-9);
+  const sOK=eq(v1.s,v2.s);
+  const cOK=Math.abs(v1.c+v2.c)<1e-9;
+  const tOK=(v1.t===null&&v2.t===null)||(v1.t!==null&&v2.t!==null&&Math.abs(v1.t+v2.t)<1e-9);
+  const kOK=(v1.k===null&&v2.k===null)||(v1.k!==null&&v2.k!==null&&Math.abs(v1.k+v2.k)<1e-9);
+  const row=(name,p,q,ok)=>`<tr><td>${name}</td><td>${p===null?'không xác định':dec(p)}</td><td>${q===null?'không xác định':dec(q)}</td><td class="${ok?'ok-t':''}">${ok?'✔':'✘'}</td></tr>`;
+  $('#bu').innerHTML=`
+    <table>
+      <tr><th>Đại lượng</th><th>α = ${a}°</th><th>180° − α = ${b}°</th><th>Đúng?</th></tr>
+      ${row('sin',v1.s,v2.s,sOK)}
+      ${row('cos',v1.c,v2.c,cOK)}
+      ${row('tan',v1.t,v2.t,tOK)}
+      ${row('cot',v1.k,v2.k,kOK)}
+    </table>`;
+}
+$('#ang2').addEventListener('input',renderBu);
+
+// ---- hình: bẫy sin x
+function scene(el,pts){
+  const cx=200,cy=200,R=160;
+  let s=`<path d="M40 200 A160 160 0 0 1 360 200" fill="none" stroke="#c9c6bb" stroke-width="2"/>
+  <line x1="30" y1="200" x2="372" y2="200" stroke="#9ca3af" stroke-width="1.5"/>
+  <line x1="200" y1="200" x2="200" y2="26" stroke="#9ca3af" stroke-width="1.5"/>
+  <text x="366" y="216" font-size="13" fill="#6b7280">x</text><text x="206" y="34" font-size="13" fill="#6b7280">y</text><text x="188" y="214" font-size="13" fill="#6b7280">O</text>`;
+  pts.forEach(p=>{
+    const {x,y}=coords(p.a); const mx=cx+R*x, my=cy-R*y;
+    s+=`<line x1="${mx}" y1="${my}" x2="${mx}" y2="200" stroke="${p.c}" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <line x1="${mx}" y1="${my}" x2="200" y2="${my}" stroke="${p.c}" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <line x1="200" y1="200" x2="${mx}" y2="${my}" stroke="${p.c}" stroke-width="3"/>
+    <circle cx="${mx}" cy="${my}" r="6.5" fill="${p.c}"/>
+    <text x="${mx+8}" y="${my-8}" font-size="14" fill="#1d2330" font-weight="700">${p.l}</text>`;
+  });
+  el.innerHTML=s;
+}
+function dgm(a){
+  let d=Math.floor(a), m=Math.round((a-d)*60);
+  if(m===60){d++; m=0;}
+  return `${d}°${String(m).padStart(2,'0')}′`;
+}
+function renderTrap(){
+  const k=+$('#trapK').value/100;
+  const a1=Math.asin(k)*180/Math.PI, a2=180-a1;
+  scene($('#trapSvg'),[{a:a1,c:'#0f6b63',l:'M₁'},{a:a2,c:'#ea580c',l:'M₂'}]);
+  const ks=k.toFixed(2).replace('.',',');
+  $('#trapTxt').innerHTML=`sin x = ${ks} → x₁ ≈ ${dgm(a1)}, x₂ ≈ ${dgm(a2)}`+(k===1?' (trùng nhau)':'');
+}
+function renderSin(){
+  const k=+$('#sinK').value/100;
+  const a=180-Math.asin(k)*180/Math.PI;
+  scene($('#sinSvg'),[{a:a,c:'#2563eb',l:'M'}]);
+  const c=-Math.sqrt(1-k*k), t=k/c;
+  $('#sinTxt').innerHTML=`sin α = ${k.toFixed(2).replace('.',',')} → α ≈ ${dgm(a)} · cos α ≈ ${dec(c)} · tan α ≈ ${dec(t)}`;
+}
+$('#trapK').addEventListener('input',renderTrap);
+$('#sinK').addEventListener('input',renderSin);
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.rv'); if(!b)return;
+  const box=b.parentElement.querySelector('.ans');
+  const open=box.classList.toggle('show');
+  b.textContent=open?'Ẩn':b.dataset.lbl;
+});
+
+buildPresets(); renderPlane(); renderBu(); renderTrap(); renderSin();
+</script>
+</body>
+</html>

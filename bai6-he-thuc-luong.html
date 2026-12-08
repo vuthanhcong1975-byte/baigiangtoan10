@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 6 · Hệ thức lượng trong tam giác</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1d2330;--mute:#6b7280;--line:#e4e1d8;--accent:#0f6b63;--accent2:#e8f3f1;--T:#15803d;--F:#b91c1c;--A:#2563eb;--B:#ea580c;--warn:#fff7e0;--warnb:#f0b429;--hook:#eaf7ef;--hookb:#34a36a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.6;font-size:16px}
+.wrap{max-width:780px;margin:0 auto;padding:28px 18px 60px}
+header{margin-bottom:22px}
+.tag{display:inline-block;background:var(--accent);color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;letter-spacing:.3px}
+h1{font-size:26px;margin:10px 0 6px;line-height:1.25}
+.sub{color:var(--mute);margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.sec{display:flex;gap:12px;align-items:center;margin:0 0 12px}
+.num{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.sec h2{font-size:19px;margin:0;line-height:1.3}
+p{margin:8px 0}
+.hook{background:var(--hook);border-left:4px solid var(--hookb);border-radius:10px;padding:12px 14px;margin:12px 0}
+.trap{background:var(--warn);border-left:4px solid var(--warnb);border-radius:10px;padding:12px 14px;margin:12px 0}
+.def{background:var(--accent2);border-radius:10px;padding:12px 14px;margin:12px 0}
+.def b{color:var(--accent)}
+.btn{border:0;background:var(--accent);color:#fff;font:inherit;font-weight:600;border-radius:10px;padding:9px 14px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--accent);border:1.5px solid var(--accent)}
+.slider{width:100%;accent-color:var(--accent);margin:4px 0}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;margin-top:8px}
+.ctl label{font-size:14px;color:var(--mute);display:flex;justify-content:space-between}
+.ctl label b{color:var(--ink)}
+.svgbox{background:#fff;border-radius:12px;border:1px solid var(--line);padding:8px}
+svg text{font-family:"Be Vietnam Pro",sans-serif}
+.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.ro{border-radius:12px;padding:10px;text-align:center;background:#fafaf7;border:1px solid var(--line)}
+.ro .k{font-size:13px;color:var(--mute)}
+.ro .v{font-size:18px;font-weight:700;margin-top:2px}
+.ro.s{border-color:#93c5fd}.ro.c{border-color:#fdba74}
+.reveal{margin-top:10px}
+.ans{display:none;background:#fafaf7;border:1px dashed #cfcab9;border-radius:10px;padding:12px;margin-top:8px}
+.ans.show{display:block}
+.q{margin:6px 0}
+.ex{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;background:#fcfcfa}
+.ex h3{margin:0 0 6px;font-size:16px;color:var(--accent)}
+.mini{font-size:14px;color:var(--mute)}
+.formula{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;text-align:center;font-size:17px}
+.formula .sm{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+@media (max-width:560px){.readout{grid-template-columns:repeat(2,1fr)}h1{font-size:22px}.ctl{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="tag">Chương III · Hệ thức lượng trong tam giác</span>
+  <h1>Bài 6. Hệ thức lượng trong tam giác</h1>
+  <p class="sub">Biết một số yếu tố của tam giác, ta tính được các yếu tố còn lại. Bài này có ba công cụ: định lí côsin, định lí sin và công thức diện tích.</p>
+</header>
+
+<div class="hook"><b>Bài toán mở đầu.</b> Đứng ở bờ hồ, không bơi ra được, làm sao đo khoảng cách tới một tòa tháp giữa hồ? Chỉ cần đo một đoạn thẳng trên bờ và hai góc, rồi dùng tam giác là tính được.</div>
+
+<!-- 1 -->
+<div class="card">
+  <div class="sec"><div class="num">1</div><h2>Định lí côsin</h2></div>
+  <p>Trong tam giác ABC với a, b, c là độ dài các cạnh đối diện với các đỉnh A, B, C:</p>
+  <div class="formula">a² = b² + c² − 2bc·cos A<span class="sm">và tương tự cho b², c²</span></div>
+  <p class="mini">Khi A = 90° thì cos A = 0, và công thức trở thành định lí Pythagoras. Định lí côsin là bản mở rộng của Pythagoras cho tam giác bất kì.</p>
+
+  <p><b>Thử nghiệm:</b> kéo các thanh để đổi hai cạnh b, c và góc A. Cạnh a được tính theo định lí côsin và hiển thị ngay.</p>
+  <div class="svgbox"><svg id="tri1" viewBox="0 0 400 230" width="100%"></svg></div>
+  <div class="ctl">
+    <label>b (AC) <b id="b1v"></b></label>
+    <label>c (AB) <b id="c1v"></b></label>
+    <label>góc A <b id="a1v"></b></label>
+  </div>
+  <input id="b1" class="slider" type="range" min="2" max="10" step="0.5" value="6">
+  <input id="c1" class="slider" type="range" min="2" max="10" step="0.5" value="9">
+  <input id="a1" class="slider" type="range" min="20" max="160" step="1" value="60">
+  <div class="readout" id="r1"></div>
+
+  <div class="ex">
+    <h3>Ví dụ của mình</h3>
+    <p>Cho tam giác ABC có b = 6, c = 9 và A = 60°. Tính a.</p>
+    <div class="reveal"><button class="btn ghost rv" data-lbl="Xem gợi ý">Xem gợi ý</button>
+      <div class="ans"><p>Thay vào a² = b² + c² − 2bc·cos A, nhớ cos 60° = 1/2.</p></div></div>
+    <div class="reveal"><button class="btn ghost rv" data-lbl="Xem đáp án">Xem đáp án</button>
+      <div class="ans"><p>a² = 36 + 81 − 2·6·9·(1/2) = 63, nên a = √63 ≈ 7,94.</p></div></div>
+  </div>
+  <div class="trap"><b>Lưu ý:</b> khi biết ba cạnh, ta dùng định lí côsin đảo để tìm cos A rồi suy ra góc A. Ví dụ cos A = (b² + c² − a²) / (2bc).</div>
+</div>
+
+<!-- 2 -->
+<div class="card">
+  <div class="sec"><div class="num">2</div><h2>Định lí sin</h2></div>
+  <p>Trong tam giác ABC, R là bán kính đường tròn ngoại tiếp. Ba tỉ số sau bằng nhau và đều bằng 2R:</p>
+  <div class="formula">a / sin A = b / sin B = c / sin C = 2R</div>
+  <p class="mini">Ý nghĩa: cạnh càng đối diện góc lớn thì tỉ số với sin của góc đó vẫn bằng nhau. Nói cách khác, cạnh đối diện góc lớn hơn thì dài hơn.</p>
+  <div class="ex">
+    <h3>Ví dụ của mình</h3>
+    <p>Cho tam giác ABC có a = 10, A = 30°, B = 70°. Tính c.</p>
+    <div class="reveal"><button class="btn ghost rv" data-lbl="Xem gợi ý">Xem gợi ý</button>
+      <div class="ans"><p>Tính 2R = a / sin A trước, rồi tính C = 180° − A − B.</p></div></div>
+    <div class="reveal"><button class="btn ghost rv" data-lbl="Xem đáp án">Xem đáp án</button>
+      <div class="ans"><p>2R = 10 / 0,5 = 20. Góc C = 80°, nên c = 2R·sin 80° ≈ 20 · 0,985 ≈ 19,70.</p></div></div>
+  </div>
+</div>
+
+<!-- 3 -->
+<div class="card">
+  <div class="sec"><div class="num">3</div><h2>Giải tam giác: tính hết các yếu tố</h2></div>
+  <p>Tính các cạnh và góc còn lại khi biết một số yếu tố gọi là <b>giải tam giác</b>. Chọn công cụ phù hợp theo dữ liệu đã có:</p>
+  <div class="def">
+    <div>• Biết hai cạnh và góc xen giữa: dùng <b>định lí côsin</b> để tìm cạnh còn lại.</div>
+    <div>• Biết ba cạnh: dùng <b>định lí côsin</b> để tìm các góc.</div>
+    <div>• Biết một cạnh và hai góc kề: tính góc còn lại, rồi dùng <b>định lí sin</b>.</div>
+  </div>
+
+  <p><b>Thử nghiệm:</b> cho cạnh AB = 1 đơn vị, kéo các thanh để chọn góc A và góc B. Góc C, các cạnh AC và BC được tính theo định lí sin.</p>
+  <div class="svgbox"><svg id="tri2" viewBox="0 0 400 230" width="100%"></svg></div>
+  <div class="ctl">
+    <label>góc A <b id="al2v"></b></label>
+    <label>góc B <b id="be2v"></b></label>
+  </div>
+  <input id="al2" class="slider" type="range" min="15" max="150" step="1" value="50">
+  <input id="be2" class="slider" type="range" min="15" max="150" step="1" value="70">
+  <div class="readout" id="r2"></div>
+
+  <div class="ex">
+    <h3>Ví dụ của mình: đo khoảng cách hai bờ</h3>
+    <p>Hai trạm quan sát A và B cách nhau 1 km. Từ A và B, người ta nhìn một con tàu C với góc A = 50° và góc B = 70°. Tính khoảng cách AC.</p>
+    <div class="reveal"><button class="btn ghost rv" data-lbl="Xem gợi ý">Xem gợi ý</button>
+      <div class="ans"><p>Tính góc C = 180° − 50° − 70°. Sau đó áp dụng định lí sin để có AC / sin B = AB / sin C.</p></div></div>
+    <div class="reveal"><button class="btn ghost rv" data-lbl="Xem đáp án">Xem đáp án</button>
+      <div class="ans"><p>C = 60°, nên AC = AB · sin 70° / sin 60° ≈ 0,940 / 0,866 ≈ 1,09 km.</p></div></div>
+  </div>
+</div>
+
+<!-- 4 -->
+<div class="card">
+  <div class="sec"><div class="num">4</div><h2>Công thức tính diện tích tam giác</h2></div>
+  <p>Ngoài công thức ½ · đáy · cao, diện tích S còn tính được theo hai cạnh và góc xen giữa, hoặc theo bán kính:</p>
+  <div class="formula">S = ½ bc·sin A = ½ ca·sin B = ½ ab·sin C<span class="sm">hai cạnh và góc xen giữa</span></div>
+  <div class="formula">S = abc / (4R)<span class="sm">ba cạnh và bán kính ngoại tiếp R</span></div>
+  <div class="formula">S = p·r<span class="sm">p là nửa chu vi, r là bán kính đường tròn nội tiếp</span></div>
+  <p class="mini">Công thức Heron: S = √[p(p − a)(p − b)(p − c)] tính S khi chỉ biết ba cạnh, không cần góc.</p>
+  <div class="ex">
+    <h3>Ví dụ của mình</h3>
+    <p>Tam giác có b = 6, c = 9 và A = 60° (như mục 1). Tính S.</p>
+    <div class="reveal"><button class="btn ghost rv" data-lbl="Xem đáp án">Xem đáp án</button>
+      <div class="ans"><p>S = ½ · 6 · 9 · sin 60° = 27 · √3/2 ≈ 23,38.</p></div></div>
+  </div>
+</div>
+
+<!-- 5 -->
+<div class="card">
+  <div class="sec"><div class="num">5</div><h2>Tự kiểm tra</h2></div>
+  <div class="q"><b>Câu 1.</b> Tam giác có a = 7, b = 5, c = 8. Tính góc C (làm tròn đến độ).</div>
+  <div class="reveal"><button class="btn ghost rv" data-lbl="Xem đáp án">Xem đáp án</button>
+    <div class="ans"><p>cos C = (a² + b² − c²) / (2ab) = (49 + 25 − 64) / 70 = 1/7 ≈ 0,143, nên C ≈ 82°.</p></div></div>
+  <div class="q" style="margin-top:14px"><b>Câu 2.</b> Tam giác có a = 8 và A = 30°. Đường tròn ngoại tiếp có bán kính R bằng bao nhiêu?</div>
+  <div class="reveal"><button class="btn ghost rv" data-lbl="Xem đáp án">Xem đáp án</button>
+    <div class="ans"><p>2R = a / sin A = 8 / 0,5 = 16, nên R = 8.</p></div></div>
+</div>
+
+<p class="mini" style="text-align:center">Bài 6 · Chương III · Nội dung lý thuyết được diễn đạt lại từ SGK Toán 10 Kết nối tri thức; ví dụ và hình minh họa do mình soạn.</p>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const rad=d=>d*Math.PI/180;
+const dec=(v,d=2)=>v.toFixed(d).replace('.',',');
+
+function fit(P){
+  const pts=[P.A,P.B,P.C];
+  const xs=pts.map(p=>p[0]), ys=pts.map(p=>p[1]);
+  const minX=Math.min(...xs), maxX=Math.max(...xs), minY=Math.min(...ys), maxY=Math.max(...ys);
+  const W=320,H=150;
+  const sx=(maxX-minX)>1e-9?W/(maxX-minX):1e9, sy=(maxY-minY)>1e-9?H/(maxY-minY):1e9;
+  const s=Math.min(sx,sy,60);
+  const w=(maxX-minX)*s, h=(maxY-minY)*s;
+  const ox=(400-w)/2-minX*s, oy=(230+h)/2+minY*s;
+  const f=p=>[ox+p[0]*s, oy-p[1]*s];
+  return {A:f(P.A),B:f(P.B),C:f(P.C)};
+}
+function drawTri(el,P,labels){
+  const Q=fit(P);
+  const cx=(Q.A[0]+Q.B[0]+Q.C[0])/3, cy=(Q.A[1]+Q.B[1]+Q.C[1])/3;
+  const off=q=>{const dx=q[0]-cx, dy=q[1]-cy; const L=Math.hypot(dx,dy)||1; return [q[0]+dx/L*16, q[1]+dy/L*16];};
+  const mid=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2];
+  const vA=off(Q.A), vB=off(Q.B), vC=off(Q.C);
+  const mAB=mid(Q.A,Q.B), mBC=mid(Q.B,Q.C), mCA=mid(Q.C,Q.A);
+  const nudge=m=>{const dx=m[0]-cx, dy=m[1]-cy; const L=Math.hypot(dx,dy)||1; return [m[0]+dx/L*12, m[1]+dy/L*12];};
+  const lAB=nudge(mAB), lBC=nudge(mBC), lCA=nudge(mCA);
+  el.innerHTML=`
+   <polygon points="${Q.A[0]},${Q.A[1]} ${Q.B[0]},${Q.B[1]} ${Q.C[0]},${Q.C[1]}" fill="#e8f3f1" stroke="#0f6b63" stroke-width="2.5" stroke-linejoin="round"/>
+   <text x="${vA[0]}" y="${vA[1]+4}" text-anchor="middle" font-size="15" font-weight="700" fill="#1d2330">A</text>
+   <text x="${vB[0]}" y="${vB[1]+4}" text-anchor="middle" font-size="15" font-weight="700" fill="#1d2330">B</text>
+   <text x="${vC[0]}" y="${vC[1]+4}" text-anchor="middle" font-size="15" font-weight="700" fill="#1d2330">C</text>
+   <text x="${lAB[0]}" y="${lAB[1]+4}" text-anchor="middle" font-size="13" fill="#2563eb">${labels.c}</text>
+   <text x="${lBC[0]}" y="${lBC[1]+4}" text-anchor="middle" font-size="13" fill="#ea580c">${labels.a}</text>
+   <text x="${lCA[0]}" y="${lCA[1]+4}" text-anchor="middle" font-size="13" fill="#7c3aed">${labels.b}</text>`;
+}
+
+// ---- widget 1: côsin
+function tri1(){
+  let b=+$('#b1').value, c=+$('#c1').value, A=+$('#a1').value;
+  $('#b1v').textContent=dec(b,1); $('#c1v').textContent=dec(c,1); $('#a1v').textContent=A+'°';
+  const P={A:[0,0],B:[c,0],C:[b*Math.cos(rad(A)), b*Math.sin(rad(A))]};
+  const a=Math.sqrt(b*b+c*c-2*b*c*Math.cos(rad(A)));
+  const S=0.5*b*c*Math.sin(rad(A));
+  drawTri($('#tri1'),P,{a:'a = '+dec(a),b:'b = '+dec(b,1),c:'c = '+dec(c,1)});
+  const note=(A===90)?'Góc vuông: a² = b² + c² (Pythagoras)':'';
+  $('#r1').innerHTML=`
+    <div class="ro s"><div class="k">cạnh a</div><div class="v">≈ ${dec(a)}</div></div>
+    <div class="ro c"><div class="k">diện tích S</div><div class="v">≈ ${dec(S)}</div></div>
+    <div class="ro"><div class="k">cos A</div><div class="v">${dec(Math.cos(rad(A)),3)}</div></div>`+(note?`<p class="mini" style="grid-column:1/-1;text-align:center">${note}</p>`:'');
+}
+['#b1','#c1','#a1'].forEach(s=>$(s).addEventListener('input',tri1));
+
+// ---- widget 2: góc - cạnh - góc
+function tri2(){
+  let al=+$('#al2').value, be=+$('#be2').value;
+  const maxB=179-al; if(be>maxB){be=maxB;}
+  $('#be2').max=maxB; $('#be2').value=be;
+  const ga=180-al-be;
+  const AC=Math.sin(rad(be))/Math.sin(rad(ga));
+  const BC=Math.sin(rad(al))/Math.sin(rad(ga));
+  $('#al2v').textContent=al+'°'; $('#be2v').textContent=be+'°';
+  const P={A:[0,0],B:[1,0],C:[AC*Math.cos(rad(al)), AC*Math.sin(rad(al))]};
+  drawTri($('#tri2'),P,{a:'BC = '+dec(BC),b:'AC = '+dec(AC),c:'AB = 1'});
+  $('#r2').innerHTML=`
+    <div class="ro"><div class="k">góc C</div><div class="v">${Math.round(ga)}°</div></div>
+    <div class="ro s"><div class="k">AC</div><div class="v">≈ ${dec(AC)}</div></div>
+    <div class="ro c"><div class="k">BC</div><div class="v">≈ ${dec(BC)}</div></div>`;
+}
+['#al2','#be2'].forEach(s=>$(s).addEventListener('input',tri2));
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.rv'); if(!b)return;
+  const box=b.parentElement.querySelector('.ans');
+  const open=box.classList.toggle('show');
+  b.textContent=open?'Ẩn':b.dataset.lbl;
+});
+
+tri1(); tri2();
+</script>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 7 · Các khái niệm mở đầu về vectơ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1d2330;--mute:#6b7280;--line:#e4e1d8;--accent:#0f6b63;--accent2:#e8f3f1;--T:#15803d;--F:#b91c1c;--A:#2563eb;--B:#ea580c;--warn:#fff7e0;--warnb:#f0b429;--hook:#eaf7ef;--hookb:#34a36a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.6;font-size:16px}
+.wrap{max-width:780px;margin:0 auto;padding:28px 18px 60px}
+header{margin-bottom:22px}
+.tag{display:inline-block;background:var(--accent);color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;letter-spacing:.3px}
+h1{font-size:26px;margin:10px 0 6px;line-height:1.25}
+.sub{color:var(--mute);margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.sec{display:flex;gap:12px;align-items:center;margin:0 0 12px}
+.num{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.sec h2{font-size:19px;margin:0;line-height:1.3}
+p{margin:8px 0}
+.hook{background:var(--hook);border-left:4px solid var(--hookb);border-radius:10px;padding:12px 14px;margin:12px 0}
+.trap{background:var(--warn);border-left:4px solid var(--warnb);border-radius:10px;padding:12px 14px;margin:12px 0}
+.def{background:var(--accent2);border-radius:10px;padding:12px 14px;margin:12px 0}
+.def b{color:var(--accent)}
+.btn{border:0;background:var(--accent);color:#fff;font:inherit;font-weight:600;border-radius:10px;padding:9px 14px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--accent);border:1.5px solid var(--accent)}
+.slider{width:100%;accent-color:var(--accent);margin:2px 0}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;margin-top:8px}
+.ctl label{font-size:14px;color:var(--mute);display:flex;justify-content:space-between}
+.ctl label b{color:var(--ink)}
+.svgbox{background:#fff;border-radius:12px;border:1px solid var(--line);padding:8px}
+svg text{font-family:"Be Vietnam Pro",sans-serif}
+.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.ro{border-radius:12px;padding:10px;text-align:center;background:#fafaf7;border:1px solid var(--line)}
+.ro .k{font-size:13px;color:var(--mute)}
+.ro .v{font-size:17px;font-weight:700;margin-top:2px}
+.ro.s{border-color:#93c5fd}.ro.c{border-color:#fdba74}
+.verdict{margin-top:10px;padding:12px 14px;border-radius:12px;background:#fafaf7;border:1px solid var(--line);font-weight:600}
+.reveal{margin-top:10px}
+.ans{display:none;background:#fafaf7;border:1px dashed #cfcab9;border-radius:10px;padding:12px;margin-top:8px}
+.ans.show{display:block}
+.q{margin:6px 0}
+.ex{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;background:#fcfcfa}
+.ex h3{margin:0 0 6px;font-size:16px;color:var(--accent)}
+.mini{font-size:14px;color:var(--mute)}
+@media (max-width:560px){.readout{grid-template-columns:repeat(2,1fr)}h1{font-size:22px}.ctl{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="tag">Chương IV · Vectơ</span>
+  <h1>Bài 7. Các khái niệm mở đầu</h1>
+  <p class="sub">Có những đại lượng chỉ có độ lớn (nhiệt độ), và có những đại lượng vừa có độ lớn vừa có hướng (vận tốc gió, lực). Vectơ là công cụ toán học để biểu diễn loại thứ hai.</p>
+</header>
+
+<div class="hook"><b>Gợi mở.</b> Nhiệt độ 30 °C chỉ cần một con số. Nhưng “gió đông nam 18 km/h” cần cả hướng lẫn độ lớn. Để mô tả cả hai thông tin trên một đối tượng, ta dùng một đoạn thẳng có mũi tên.</div>
+
+<!-- 1 -->
+<div class="card">
+  <div class="sec"><div class="num">1</div><h2>Khái niệm vectơ</h2></div>
+  <div class="def">
+    <div>• <b>Vectơ</b> là một đoạn thẳng có hướng: trong hai điểm mút của đoạn thẳng, đã chỉ rõ điểm đầu và điểm cuối.</div>
+    <div>• <b>Độ dài</b> của vectơ là khoảng cách giữa điểm đầu và điểm cuối.</div>
+  </div>
+  <p class="mini">Vectơ có điểm đầu A và điểm cuối B được kí hiệu là AB. Độ dài của nó là |AB|. Khi vẽ, ta vẽ đoạn thẳng nối A với B rồi đánh dấu mũi tên ở B.</p>
+
+  <p><b>Thử nghiệm:</b> kéo các thanh để đổi tọa độ điểm A và B. Mũi tên AB và các giá trị tự cập nhật.</p>
+  <div class="svgbox"><svg id="s1" viewBox="0 0 400 260" width="100%"></svg></div>
+  <div class="ctl">
+    <label>A: x <b id="ax1v"></b></label>
+    <label>A: y <b id="ay1v"></b></label>
+    <label>B: x <b id="bx1v"></b></label>
+    <label>B: y <b id="by1v"></b></label>
+  </div>
+  <input id="ax1" class="slider" type="range" min="-5" max="5" step="1" value="-4">
+  <input id="ay1" class="slider" type="range" min="-4" max="4" step="1" value="-2">
+  <input id="bx1" class="slider" type="range" min="-5" max="5" step="1" value="3">
+  <input id="by1" class="slider" type="range" min="-4" max="4" step="1" value="2">
+  <div class="readout" id="r1"></div>
+  <div class="verdict" id="v1"></div>
+
+  <div class="trap"><b>Lưu ý:</b> vectơ AB và vectơ BA có cùng độ dài nhưng ngược hướng. Điểm đầu và điểm cuối khác nhau thì là hai vectơ khác nhau, dù chung một đoạn thẳng.</div>
+
+  <div class="ex">
+    <h3>Ví dụ của mình</h3>
+    <p>Hình chữ nhật ABCD có AB = 6 và AD = 8. Tính độ dài vectơ AC.</p>
+    <div class="reveal"><button class="btn ghost rv" data-lbl="Xem gợi ý">Xem gợi ý</button>
+      <div class="ans"><p>AC là đường chéo của hình chữ nhật. Dùng Pythagoras với hai cạnh AB và AD.</p></div></div>
+    <div class="reveal"><button class="btn ghost rv" data-lbl="Xem đáp án">Xem đáp án</button>
+      <div class="ans"><p>|AC| = √(6² + 8²) = √100 = 10.</p></div></div>
+  </div>
+</div>
+
+<!-- 2 -->
+<div class="card">
+  <div class="sec"><div class="num">2</div><h2>Hai vectơ cùng phương, cùng hướng, bằng nhau</h2></div>
+  <div class="def">
+    <div>• Hai vectơ <b>cùng phương</b> nếu giá của chúng song song hoặc trùng nhau.</div>
+    <div>• Với hai vectơ cùng phương: <b>cùng hướng</b> hoặc <b>ngược hướng</b>.</div>
+    <div>• Hai vectơ <b>bằng nhau</b> nếu chúng có cùng độ dài và cùng hướng.</div>
+  </div>
+  <p class="mini">Vectơ-không (điểm đầu trùng điểm cuối) có độ dài bằng 0 và được coi là cùng phương, cùng hướng với mọi vectơ. Mọi vectơ-không đều bằng nhau.</p>
+
+  <p><b>Thử nghiệm:</b> vectơ u (màu xanh) cố định là (3; 2). Kéo thanh để chọn vectơ v (màu cam) và xem mối quan hệ giữa u và v.</p>
+  <div class="svgbox"><svg id="s2" viewBox="0 0 400 260" width="100%"></svg></div>
+  <div class="ctl">
+    <label>v: thành phần x <b id="vx2v"></b></label>
+    <label>v: thành phần y <b id="vy2v"></b></label>
+  </div>
+  <input id="vx2" class="slider" type="range" min="-4" max="4" step="1" value="-2">
+  <input id="vy2" class="slider" type="range" min="-4" max="4" step="1" value="-1">
+  <div class="verdict" id="v2"></div>
+  <p class="mini">Mẹo: hai vectơ (a; b) và (c; d) cùng phương khi ad − bc = 0. Cùng hướng khi thêm điều kiện tích vô hướng ac + bd &gt; 0.</p>
+
+  <div class="ex">
+    <h3>Ví dụ của mình</h3>
+    <p>Cho A(1; 2), B(4; 3), C(5; 6), D(2; 5). Chỉ ra vectơ bằng AB.</p>
+    <div class="reveal"><button class="btn ghost rv" data-lbl="Xem gợi ý">Xem gợi ý</button>
+      <div class="ans"><p>Tính tọa độ AB = (B − A), rồi tính DC = (C − D). So sánh hai vectơ.</p></div></div>
+    <div class="reveal"><button class="btn ghost rv" data-lbl="Xem đáp án">Xem đáp án</button>
+      <div class="ans"><p>AB = (3; 1) và DC = (3; 1), nên AB = DC. Vectơ DC bằng AB.</p></div></div>
+  </div>
+
+  <div class="ex">
+    <h3>Ví dụ của mình: kiểm tra thẳng hàng</h3>
+    <p>Cho O(0; 0), P(2; 1), Q(6; 3). Ba điểm O, P, Q có thẳng hàng không?</p>
+    <div class="reveal"><button class="btn ghost rv" data-lbl="Xem gợi ý">Xem gợi ý</button>
+      <div class="ans"><p>Ba điểm thẳng hàng khi hai vectơ OP và OQ cùng phương.</p></div></div>
+    <div class="reveal"><button class="btn ghost rv" data-lbl="Xem đáp án">Xem đáp án</button>
+      <div class="ans"><p>OP = (2; 1), OQ = (6; 3). Ta có 2·3 − 1·6 = 0, nên OP và OQ cùng phương. Vậy O, P, Q thẳng hàng.</p></div></div>
+  </div>
+</div>
+
+<!-- 3 -->
+<div class="card">
+  <div class="sec"><div class="num">3</div><h2>Biểu diễn đại lượng bằng vectơ</h2></div>
+  <p>Lực, vận tốc, gia tốc đều có hướng và độ lớn. Ta vẽ vectơ sao cho hướng của vectơ chỉ hướng của đại lượng, còn độ dài tỉ lệ với độ lớn. Ví dụ: gió đông nam 18 km/h được vẽ thành một mũi tên hướng đông nam, dài tỉ lệ với 18.</p>
+  <div class="hook"><b>Ví dụ của mình:</b> một chiếc thuyền chịu lực kéo 40 N theo phương ngang sang phải, và lực cản 30 N theo phương ngang sang trái. Hai vectơ lực này cùng phương nhưng ngược hướng. Vectơ lực có độ dài tỉ lệ 40 và 30 — mình sẽ vẽ dài hơn cho lực 40 N.</div>
+</div>
+
+<!-- 4 -->
+<div class="card">
+  <div class="sec"><div class="num">4</div><h2>Tự kiểm tra</h2></div>
+  <div class="q"><b>Câu 1.</b> Tam giác đều ABC có cạnh 4. Có bao nhiêu vectơ (khác vectơ-không) có điểm đầu, điểm cuối là các đỉnh A, B, C và độ dài bằng 4?</div>
+  <div class="reveal"><button class="btn ghost rv" data-lbl="Xem đáp án">Xem đáp án</button>
+    <div class="ans"><p>Có 6 vectơ: AB, BA, BC, CB, CA, AC. Mỗi cặp đỉnh cho hai vectơ ngược chiều, và đều có độ dài 4.</p></div></div>
+  <div class="q" style="margin-top:14px"><b>Câu 2.</b> Vectơ AB và vectơ CD cùng độ dài và cùng phương nhưng ngược hướng. Hai vectơ này có bằng nhau không?</div>
+  <div class="reveal"><button class="btn ghost rv" data-lbl="Xem đáp án">Xem đáp án</button>
+    <div class="ans"><p>Không. Hai vectơ bằng nhau khi cùng độ dài và cùng hướng.</p></div></div>
+  <div class="q" style="margin-top:14px"><b>Câu 3.</b> Vectơ u = (2; 4) và v = (1; 2). Hai vectơ này có cùng phương không? Cùng hướng không?</div>
+  <div class="reveal"><button class="btn ghost rv" data-lbl="Xem đáp án">Xem đáp án</button>
+    <div class="ans"><p>Cùng phương vì 2·2 − 4·1 = 0. Cùng hướng vì v = u/2, tức là cùng chiều với u.</p></div></div>
+</div>
+
+<p class="mini" style="text-align:center">Bài 7 · Chương IV · Nội dung lý thuyết được diễn đạt lại từ SGK Toán 10 Kết nối tri thức; ví dụ và hình minh họa do mình soạn.</p>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const dec=(v,d=2)=>v.toFixed(d).replace('.',',');
+const X=x=>200+x*22, Y=y=>135-y*22;
+
+function grid(){
+  let s='';
+  for(let i=-6;i<=6;i++){ s+=`<line x1="${X(i)}" y1="${Y(-5)}" x2="${X(i)}" y2="${Y(5)}" stroke="#eeece4" stroke-width="1"/>`; }
+  for(let j=-5;j<=5;j++){ s+=`<line x1="${X(-6)}" y1="${Y(j)}" x2="${X(6)}" y2="${Y(j)}" stroke="#eeece4" stroke-width="1"/>`; }
+  s+=`<line x1="${X(-6)}" y1="${Y(0)}" x2="${X(6)}" y2="${Y(0)}" stroke="#9ca3af" stroke-width="1.5"/>`;
+  s+=`<line x1="${X(0)}" y1="${Y(-5)}" x2="${X(0)}" y2="${Y(5)}" stroke="#9ca3af" stroke-width="1.5"/>`;
+  s+=`<text x="${X(6)-4}" y="${Y(0)-6}" font-size="12" fill="#6b7280">x</text><text x="${X(0)+6}" y="${Y(5)+10}" font-size="12" fill="#6b7280">y</text><text x="${X(0)+5}" y="${Y(0)+14}" font-size="12" fill="#6b7280">O</text>`;
+  return s;
+}
+const defs=`<defs>
+  <marker id="mt" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#0f6b63"/></marker>
+  <marker id="mb" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#2563eb"/></marker>
+  <marker id="mo" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#ea580c"/></marker>
+</defs>`;
+function arrow(p,q,color,id,w=3){
+  return `<line x1="${X(p[0])}" y1="${Y(p[1])}" x2="${X(q[0])}" y2="${Y(q[1])}" stroke="${color}" stroke-width="${w}" marker-end="url(#${id})"/>`;
+}
+
+// ---- mục 1
+function s1(){
+  const ax=+$('#ax1').value, ay=+$('#ay1').value, bx=+$('#bx1').value, by=+$('#by1').value;
+  $('#ax1v').textContent=ax; $('#ay1v').textContent=ay; $('#bx1v').textContent=bx; $('#by1v').textContent=by;
+  const dx=bx-ax, dy=by-ay, len=Math.hypot(dx,dy);
+  let s=defs+grid()+arrow([ax,ay],[bx,by],'#0f6b63','mt',3.5);
+  s+=`<circle cx="${X(ax)}" cy="${Y(ay)}" r="6" fill="#1d2330"/><text x="${X(ax)-14}" y="${Y(ay)+18}" font-size="14" font-weight="700" fill="#1d2330">A</text>`;
+  s+=`<circle cx="${X(bx)}" cy="${Y(by)}" r="6" fill="#1d2330"/><text x="${X(bx)+8}" y="${Y(by)-8}" font-size="14" font-weight="700" fill="#1d2330">B</text>`;
+  $('#s1').innerHTML=s;
+  $('#r1').innerHTML=`
+    <div class="ro"><div class="k">vectơ AB</div><div class="v">(${dx}; ${dy})</div></div>
+    <div class="ro s"><div class="k">độ dài |AB|</div><div class="v">≈ ${dec(len)}</div></div>
+    <div class="ro c"><div class="k">vectơ BA</div><div class="v">(${-dx}; ${-dy})</div></div>`;
+  $('#v1').innerHTML = (dx===0&&dy===0) ? 'A trùng B: đây là vectơ-không, độ dài bằng 0.' : `Vectơ BA có cùng độ dài ${dec(len)} nhưng ngược hướng với AB.`;
+}
+['#ax1','#ay1','#bx1','#by1'].forEach(s=>$(s).addEventListener('input',s1));
+
+// ---- mục 2
+function s2(){
+  const ux=3, uy=2;
+  const vx=+$('#vx2').value, vy=+$('#vy2').value;
+  $('#vx2v').textContent=vx; $('#vy2v').textContent=vy;
+  let s=defs+grid()+arrow([0,0],[ux,uy],'#2563eb','mb',3.5)+arrow([0,0],[vx,vy],'#ea580c','mo',3.5);
+  s+=`<text x="${X(ux)+6}" y="${Y(uy)-6}" font-size="14" font-weight="700" fill="#2563eb">u = (${ux}; ${uy})</text>`;
+  s+=`<text x="${X(vx)+6}" y="${Y(vy)+16}" font-size="14" font-weight="700" fill="#ea580c">v = (${vx}; ${vy})</text>`;
+  $('#s2').innerHTML=s;
+  const cross=ux*vy-uy*vx, dot=ux*vx+uy*vy;
+  let msg;
+  if(vx===0&&vy===0) msg='v là vectơ-không: cùng phương, cùng hướng với mọi vectơ, nhưng không bằng u.';
+  else if(cross!==0) msg='u và v không cùng phương, nên cũng không cùng hướng và không bằng nhau.';
+  else if(vx===ux&&vy===uy) msg='u và v bằng nhau: cùng độ dài và cùng hướng.';
+  else if(dot>0) msg='u và v cùng phương và cùng hướng, nhưng độ dài khác nhau nên không bằng nhau.';
+  else msg='u và v cùng phương nhưng ngược hướng, nên không bằng nhau.';
+  $('#v2').innerHTML=msg;
+}
+['#vx2','#vy2'].forEach(s=>$(s).addEventListener('input',s2));
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.rv'); if(!b)return;
+  const box=b.parentElement.querySelector('.ans');
+  const open=box.classList.toggle('show');
+  b.textContent=open?'Ẩn':b.dataset.lbl;
+});
+
+s1(); s2();
+</script>
+</body>
+</html>

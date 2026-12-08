@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 1. Mệnh đề (theo SGK KNTT)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f5f1; --card:#fff; --ink:#1c2230; --muted:#5f6675; --line:#e3e0d7;
+  --accent:#0f6b63; --accent-bg:#e6f2f0;
+  --T:#15803d; --Tbg:#dcf5e4; --F:#b42318; --Fbg:#fde4e1; --warn:#b7791f; --warnbg:#fdf3dc;
+  --P:#2563eb; --Pbg:#dbe7fd; --Q:#d97706; --Qbg:#fde9c8;
+  --font:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.55}
+.wrap{max-width:900px;margin:0 auto;padding:18px 14px 56px}
+h1{font-size:clamp(1.5rem,4vw,2.1rem);margin:4px 0 2px;font-weight:800}
+.sub{color:var(--muted);margin:0 0 14px}
+section.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}
+.step-h{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.num{flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:grid;place-items:center}
+.step-h h2{margin:0;font-size:1.15rem}
+.def{background:#faf9f5;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+.def b{color:var(--accent)}
+.hook{background:var(--accent-bg);border-left:4px solid var(--accent);padding:8px 12px;border-radius:0 10px 10px 0;margin:10px 0;font-size:.96rem}
+.trap{background:var(--warnbg);border-left:4px solid var(--warn);padding:8px 12px;border-radius:0 10px 10px 0;margin:10px 0;font-size:.96rem}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.btn{font:inherit;font-weight:700;padding:9px 14px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer}
+.btn:focus-visible,.chip:focus-visible,input[type=range]:focus-visible{outline:3px solid #7fb9b3;outline-offset:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){.grid2{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.cell{border-radius:12px;padding:12px;text-align:center;font-weight:800;border:2px solid transparent}
+.cell small{display:block;font-weight:600;font-size:.84rem;color:var(--muted);margin-top:4px}
+.cell.T{background:var(--Tbg);color:var(--T)}
+.cell.F{background:var(--Fbg);color:var(--F)}
+.lamp{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-weight:800}
+.lamp.T{background:var(--Tbg);color:var(--T)}
+.lamp.F{background:var(--Fbg);color:var(--F)}
+.lamp i{width:12px;height:12px;border-radius:50%;background:currentColor;display:inline-block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{font:inherit;font-weight:800;min-width:50px;height:50px;padding:0 10px;border-radius:14px;border:2px solid var(--line);background:#fff;cursor:pointer;font-variant-numeric:tabular-nums}
+.chip.pin{border-color:var(--P);background:var(--Pbg);color:#1e40af}
+.chip.qin{border-color:var(--Q);background:var(--Qbg);color:#92400e}
+.chip.both{border-color:var(--T);box-shadow:inset 0 0 0 3px var(--Tbg)}
+.chip.bad{border-color:var(--F);background:var(--Fbg);color:var(--F)}
+.chip.on{box-shadow:0 0 0 3px #0f6b6355}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;border-radius:4px;display:inline-block;border:2px solid}
+.verdict{margin-top:10px;padding:10px 12px;border-radius:10px;background:#f3f1ea;font-size:.96rem;min-height:2.5em}
+.sym{font-family:"Cambria Math","STIX Two Math",serif;font-size:1.06em}
+.muted{color:var(--muted);font-size:.92rem}
+.fb{font-weight:700;min-height:1.4em;margin-top:6px}
+.pill{display:inline-block;padding:6px 10px;border-radius:10px;background:#fff;border:1px solid var(--line);font-weight:700;margin:2px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.big{font-size:1.8rem;font-weight:800;font-variant-numeric:tabular-nums}
+footer{margin-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Bài 1. Mệnh đề</h1>
+<p class="sub">Chương I · Mệnh đề và tập hợp · Lý thuyết theo SGK Toán 10 Kết nối tri thức, tập một, trang 5–11</p>
+
+<!-- 1 -->
+<section class="step">
+  <div class="step-h"><div class="num">1</div><h2>Mệnh đề và mệnh đề chứa biến</h2></div>
+  <div class="def"><b>Mệnh đề</b> là câu khẳng định, và chỉ có thể đúng hoặc sai, không thể vừa đúng vừa sai.</div>
+  <div class="def"><b>Mệnh đề chứa biến</b> là câu có biến x, và chỉ trở thành mệnh đề khi thay x bằng một giá trị cụ thể.</div>
+  <p class="muted">Bấm để phân loại. Đừng quên: câu hỏi, cảm thán và cầu khiến không phải mệnh đề.</p>
+  <div id="sortBox"></div>
+  <div class="hook">Mẹo: hỏi "bây giờ có chắc chắn đúng hoặc chắc chắn sai không?". Nếu có thì là mệnh đề. Nếu chỉ đúng khi thay một số nào đó thì là mệnh đề chứa biến.</div>
+</section>
+
+<!-- 2 -->
+<section class="step">
+  <div class="step-h"><div class="num">2</div><h2>Thay số để biết đúng hay sai</h2></div>
+  <p class="muted">Kéo thanh để thay x vào câu "x + 3 &gt; 1".</p>
+  <input type="range" id="xS" min="-5" max="5" step="1" value="0" aria-label="Giá trị x">
+  <div class="row"><span class="muted">x =</span><span class="big" id="xV">0</span></div>
+  <div class="row"><span class="lamp" id="xL"></span></div>
+  <div class="hook">Có biến nhưng luôn đúng với mọi x (như x² + 1 &gt; 0) thì vẫn là mệnh đề đúng.</div>
+</section>
+
+<!-- 3 -->
+<section class="step">
+  <div class="step-h"><div class="num">3</div><h2>Mệnh đề phủ định</h2></div>
+  <div class="def"><b>P̄</b> (đọc là "không P") là phủ định của P. P đúng thì P̄ sai, P sai thì P̄ đúng.</div>
+  <p class="muted">Cách lập: thêm "không" hoặc "không phải" vào trước vị ngữ.</p>
+  <div class="row"><button class="btn" id="pBtn">Đổi mệnh đề P</button></div>
+  <div class="grid2">
+    <div class="cell" id="pCell"></div>
+    <div class="cell" id="nCell"></div>
+  </div>
+  <div class="hook">Chỉ cần biết P đúng hay sai là suy ra được P̄.</div>
+</section>
+
+<!-- 4 -->
+<section class="step">
+  <div class="step-h"><div class="num">4</div><h2>Mệnh đề kéo theo P ⇒ Q</h2></div>
+  <div class="def"><b>P ⇒ Q</b> đọc là "nếu P thì Q". P là giả thiết, Q là kết luận. Mệnh đề này chỉ sai khi P đúng và Q sai.</div>
+  <div class="def"><b>P là điều kiện đủ để có Q</b> và <b>Q là điều kiện cần để có P</b>.</div>
+  <p class="muted">P: "n chia hết cho 6". Q: "n chia hết cho 2". Các số n làm P đúng đều nằm trong tập các số làm Q đúng.</p>
+  <div class="legend">
+    <span><i class="sw" style="background:var(--Pbg);border-color:var(--P)"></i>P đúng</span>
+    <span><i class="sw" style="background:var(--Qbg);border-color:var(--Q)"></i>Q đúng</span>
+    <span><i class="sw" style="background:var(--Tbg);border-color:var(--T)"></i>cả hai</span>
+  </div>
+  <div class="chips" id="kChips"></div>
+  <div class="verdict" id="kV"></div>
+  <div class="hook">Để P ⇒ Q sai, cần một số làm P đúng mà Q sai. Với các số từ 1 đến 12 thì không có số nào như vậy.</div>
+</section>
+
+<!-- 5 -->
+<section class="step">
+  <div class="step-h"><div class="num">5</div><h2>Mệnh đề đảo</h2></div>
+  <div class="def">Mệnh đề <b>đảo</b> của P ⇒ Q là Q ⇒ P.</div>
+  <p class="muted">Đây là mệnh đề gốc: "n chia hết cho 2 ⇒ n chia hết cho 6". Bấm vào các số để xem mệnh đề đảo.</p>
+  <div class="chips" id="dChips"></div>
+  <div class="verdict" id="dV"></div>
+  <div class="trap">Mệnh đề đúng chưa chắc có đảo đúng. Đảo của "n chia hết cho 6 ⇒ n chia hết cho 2" là "n chia hết cho 2 ⇒ n chia hết cho 6", và nó sai vì n = 4.</div>
+</section>
+
+<!-- 6 -->
+<section class="step">
+  <div class="step-h"><div class="num">6</div><h2>Mệnh đề tương đương P ⇔ Q</h2></div>
+  <div class="def"><b>P ⇔ Q</b> đọc là "P khi và chỉ khi Q", hoặc "P là điều kiện cần và đủ để có Q". Đúng khi cả P ⇒ Q và Q ⇒ P đều đúng.</div>
+  <p class="muted">Thử với P: "x² = 4", Q: "x = 2". Bấm các giá trị x.</p>
+  <div class="chips" id="eChips"></div>
+  <div class="verdict" id="eV"></div>
+  <div class="trap">Với x = 2 thì cả hai đều đúng, nhưng với x = −2 thì x² = 4 đúng còn x = 2 sai. Chỉ một chiều đúng không đủ để kết luận tương đương.</div>
+</section>
+
+<!-- 7 -->
+<section class="step">
+  <div class="step-h"><div class="num">7</div><h2>Kí hiệu ∀ và ∃</h2></div>
+  <div class="def"><b>∀</b> đọc là "với mọi". Để bác bỏ "∀", chỉ cần một phản ví dụ.</div>
+  <div class="def"><b>∃</b> đọc là "tồn tại". Để khẳng định "∃", chỉ cần tìm được một giá trị.</div>
+  <p class="muted">∀: "Mọi số tự nhiên n đều có số liền sau lớn hơn n". Bấm các số để kiểm tra.</p>
+  <div class="chips" id="allChips"></div>
+  <div class="verdict" id="allV"></div>
+  <p class="muted" style="margin-top:14px">∃: "Có một số nguyên tố chẵn". Bấm các số để tìm.</p>
+  <div class="chips" id="exChips"></div>
+  <div class="verdict" id="exV"></div>
+</section>
+
+<!-- 8 -->
+<section class="step">
+  <div class="step-h"><div class="num">8</div><h2>Phủ định của mệnh đề có ∀, ∃</h2></div>
+  <div class="def">Làm hai việc: <b>đổi ∀ thành ∃</b> (hoặc ngược lại), rồi <b>phủ định nội dung</b> phía sau.</div>
+  <div class="grid2">
+    <div class="card"><b>Mọi con mèo đều có đuôi dài</b><p class="muted">Phủ định:</p><p><b>Có ít nhất một con mèo không có đuôi dài.</b></p></div>
+    <div class="card"><span class="sym">∀x ∈ ℝ, x² ≥ 0</span><p class="muted">Phủ định:</p><p><span class="sym"><b>∃x ∈ ℝ, x² &lt; 0</b></span></p></div>
+  </div>
+  <div class="trap">Không chỉ thêm "không" vào sau ∀. Mệnh đề "Mọi con mèo đều không có đuôi dài" không phải là phủ định của câu trên.</div>
+  <div class="hook">Phủ định của ∀ là ∃, và phủ định của ∃ là ∀. Đây cũng là lí do một phản ví dụ bác bỏ được ∀.</div>
+</section>
+
+<section class="step">
+  <div class="step-h"><div class="num">✓</div><h2>Tóm tắt</h2></div>
+  <div class="grid2">
+    <div class="card"><b>Mệnh đề</b><p class="muted">Đúng hoặc sai, không vừa đúng vừa sai.</p></div>
+    <div class="card"><b>P̄</b><p class="muted">Trái ngược với P.</p></div>
+    <div class="card"><b>P ⇒ Q</b><p class="muted">Sai chỉ khi P đúng, Q sai.</p></div>
+    <div class="card"><b>P ⇔ Q</b><p class="muted">Cả P ⇒ Q và Q ⇒ P đều đúng.</p></div>
+    <div class="card"><b>∀, ∃</b><p class="muted">∀ bác bằng một phản ví dụ. ∃ chứng minh bằng một ví dụ.</p></div>
+    <div class="card"><b>Phủ định ∀, ∃</b><p class="muted">Đổi ∀ ↔ ∃, rồi phủ định nội dung.</p></div>
+  </div>
+</section>
+
+<footer class="muted">Lý thuyết theo SGK Toán 10 Kết nối tri thức, tập một, trang 5–11. Ví dụ và hình minh họa do mình soạn. Bài tập cuối bài chưa đưa vào trang này.</footer>
+</div>
+
+<script>
+// ---- 1. Phân loại
+const SORT=[
+  {t:"Hà Nội là thủ đô của Việt Nam", a:"md", note:"Là mệnh đề đúng."},
+  {t:"Bạn ăn sáng chưa?", a:"no", note:"Là câu hỏi, không phải mệnh đề."},
+  {t:"2 + 5 = 8", a:"md", note:"Là mệnh đề sai."},
+  {t:"x + 3 > 1", a:"var", note:"Chứa biến x, chưa biết đúng sai. Là mệnh đề chứa biến."},
+  {t:"Học bài đi!", a:"no", note:"Là câu cầu khiến, không phải mệnh đề."}
+];
+const LBL={md:"Mệnh đề",no:"Không phải",var:"Chứa biến"};
+const sorted={};
+function renderSort(){
+  document.getElementById("sortBox").innerHTML=SORT.map((s,i)=>{
+    const c=sorted[i];
+    const btns=["md","no","var"].map(k=>{
+      let st="";
+      if(c===k) st = k===s.a ? 'border-color:var(--T);background:var(--Tbg);color:var(--T)' : 'border-color:var(--F);background:var(--Fbg);color:var(--F)';
+      return `<button class="btn" data-i="${i}" data-k="${k}" style="${st}">${LBL[k]}</button>`;
+    }).join(" ");
+    const fb = c ? `<div class="fb" style="color:${c===s.a?'var(--T)':'var(--F)'}">${c===s.a?"Đúng rồi. ":"Chưa đúng. "}${s.note}</div>` : "";
+    return `<div class="card" style="margin-bottom:8px"><div class="sym" style="font-size:1.05rem;font-weight:700">${s.t}</div><div class="row" style="margin:6px 0 0">${btns}</div>${fb}</div>`;
+  }).join("");
+}
+document.getElementById("sortBox").addEventListener("click",e=>{
+  const b=e.target.closest("[data-k]"); if(!b) return;
+  sorted[+b.dataset.i]=b.dataset.k; renderSort();
+});
+renderSort();
+
+// ---- 2. Biến
+const xS=document.getElementById("xS");
+function renderX(){
+  const x=+xS.value; document.getElementById("xV").textContent=x;
+  const ok=x+3>1; const el=document.getElementById("xL");
+  el.className="lamp "+(ok?"T":"F");
+  el.innerHTML=`<i></i>${x} + 3 ${ok?">":"≤"} 1: ${ok?"Đúng":"Sai"}`;
+}
+xS.addEventListener("input",renderX); renderX();
+
+// ---- 3. Phủ định
+const PS=[{t:"10 chia hết cho 5",v:true},{t:"10 chia hết cho 3",v:false}];
+let pi=0;
+function renderNeg(){
+  const p=PS[pi];
+  const pc=document.getElementById("pCell"), nc=document.getElementById("nCell");
+  pc.className="cell "+(p.v?"T":"F");
+  pc.innerHTML=`P<small>${p.t}</small>${p.v?"Đúng":"Sai"}`;
+  const neg=p.t.replace("chia hết","không chia hết");
+  nc.className="cell "+(!p.v?"T":"F");
+  nc.innerHTML=`P̄<small>${neg}</small>${!p.v?"Đúng":"Sai"}`;
+}
+document.getElementById("pBtn").addEventListener("click",()=>{pi=(pi+1)%PS.length; renderNeg();});
+renderNeg();
+
+// ---- 4. Kéo theo
+const NUMS=[1,2,3,4,5,6,7,8,9,10,11,12];
+const isP=n=>n%6===0, isQ=n=>n%2===0;
+let sel4=null;
+function renderK(){
+  document.getElementById("kChips").innerHTML=NUMS.map(n=>{
+    const p=isP(n), q=isQ(n);
+    let cls="chip "+(p&&q?"both":p?"pin":q?"qin":"");
+    if(sel4===n) cls+=" on";
+    return `<button class="${cls}" data-n="${n}">${n}</button>`;
+  }).join("");
+  const bad=NUMS.filter(n=>isP(n)&&!isQ(n));
+  document.getElementById("kV").innerHTML = bad.length
+    ? `Có số làm P đúng mà Q sai: ${bad.join(", ")}. P ⇒ Q sai.`
+    : `Không có số nào làm P đúng mà Q sai, nên P ⇒ Q đúng.`
+    + (sel4!==null ? ` <span class="muted">Số ${sel4}: P ${isP(sel4)?"đúng":"sai"}, Q ${isQ(sel4)?"đúng":"sai"}.</span>` : "");
+}
+document.getElementById("kChips").addEventListener("click",e=>{const b=e.target.closest("[data-n]"); if(b){sel4=+b.dataset.n; renderK();}});
+renderK();
+
+// ---- 5. Đảo
+let sel5=null;
+function renderD(){
+  document.getElementById("dChips").innerHTML=NUMS.map(n=>{
+    const p=n%2===0, q=n%6===0;
+    const bad=p&&!q;
+    let cls="chip "+(bad?"bad":(p&&q?"both":""));
+    if(sel5===n) cls+=" on";
+    return `<button class="${cls}" data-n="${n}">${n}</button>`;
+  }).join("");
+  const v=document.getElementById("dV");
+  if(sel5===null){ v.textContent="Bấm một số để kiểm tra đảo: n chia hết cho 2 ⇒ n chia hết cho 6."; return; }
+  const p=sel5%2===0, q=sel5%6===0;
+  if(p&&!q) v.innerHTML=`<b>n = ${sel5}</b>: chia hết cho 2 nhưng không chia hết cho 6. Đây là phản ví dụ, nên mệnh đề đảo SAI.`;
+  else v.textContent=`n = ${sel5}: ${p?"chia hết cho 2":"không chia hết cho 2"}, ${q?"chia hết cho 6":"không chia hết cho 6"}. Số này không phải phản ví dụ.`;
+}
+document.getElementById("dChips").addEventListener("click",e=>{const b=e.target.closest("[data-n]"); if(b){sel5=+b.dataset.n; renderD();}});
+renderD();
+
+// ---- 6. Tương đương: x² = 4 và x = 2
+const XE=[-3,-2,-1,0,1,2,3];
+let sel6=null;
+function renderE(){
+  document.getElementById("eChips").innerHTML=XE.map(x=>{
+    const a=x*x===4, b=x===2;
+    const eq=a===b;
+    let cls="chip "+(eq?"both":"bad");
+    if(sel6===x) cls+=" on";
+    return `<button class="${cls}" data-x="${x}">${x}</button>`;
+  }).join("");
+  const fail=XE.filter(x=>(x*x===4)!==(x===2));
+  let txt = fail.length
+    ? `Có giá trị làm hai vế khác nhau: x = ${fail.join(", ")}. Nên P ⇔ Q SAI.`
+    : `Mọi giá trị đều làm hai vế cùng đúng hoặc cùng sai. Nên P ⇔ Q đúng.`;
+  if(sel6!==null){ txt += ` <span class="muted">Với x = ${sel6}: x² = 4 ${sel6*sel6===4?"đúng":"sai"}, x = 2 ${sel6===2?"đúng":"sai"}.</span>`; }
+  document.getElementById("eV").innerHTML=txt;
+}
+document.getElementById("eChips").addEventListener("click",e=>{const b=e.target.closest("[data-x]"); if(b){sel6=+b.dataset.x; renderE();}});
+renderE();
+
+// ---- 7. ∀ và ∃
+const ALL=[0,1,2,3,4,5];
+let selA=null, selE=null;
+function renderQ(){
+  document.getElementById("allChips").innerHTML=ALL.map(n=>{
+    let cls="chip both";
+    if(selA===n) cls+=" on";
+    return `<button class="${cls}" data-a="${n}">${n}</button>`;
+  }).join("");
+  const va=document.getElementById("allV");
+  if(selA===null) va.textContent="Bấm một số để thử. Mọi số đều thỏa mãn, nên ∀ đúng.";
+  else va.innerHTML=`n = ${selA}: số liền sau là ${selA+1} &gt; ${selA}, thỏa mãn. Không tìm được phản ví dụ, nên mệnh đề ∀ đúng.`;
+  document.getElementById("exChips").innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>{
+    const ok=n===2;
+    let cls="chip "+(ok?"both":"");
+    if(selE===n) cls+=" on";
+    return `<button class="${cls}" data-e="${n}">${n}</button>`;
+  }).join("");
+  const ve=document.getElementById("exV");
+  if(selE===null) ve.textContent="Bấm các số để tìm. Chỉ cần một số thỏa mãn là đủ.";
+  else if(selE===2) ve.innerHTML=`<b>Tìm được n = 2</b>: 2 là số nguyên tố và là số chẵn. Vậy ∃ đúng.`;
+  else ve.textContent=`${selE} không thỏa mãn. Thử số khác.`;
+}
+document.getElementById("allChips").addEventListener("click",e=>{const b=e.target.closest("[data-a]"); if(b){selA=+b.dataset.a; renderQ();}});
+document.getElementById("exChips").addEventListener("click",e=>{const b=e.target.closest("[data-e]"); if(b){selE=+b.dataset.e; renderQ();}});
+renderQ();
+</script>
+</body>
+</html>
