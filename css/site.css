@@ -71,5 +71,12 @@ footer.site b{color:var(--ink-2)}
 .dedic b{color:#5c4209;font-weight:800}
 
 /* Dòng đề tặng nằm trong banner xanh */
-.hero .dedic-hero{margin:0 0 16px;font-size:.98rem;color:#e6f6f3;font-weight:500;letter-spacing:.2px}
+.hero-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
+.hero .dedic-hero{margin:0;font-size:.98rem;color:#e6f6f3;font-weight:500;letter-spacing:.2px}
 .hero .dedic-hero b{color:#fff;font-weight:800;border-bottom:2px solid rgba(255,255,255,.45);padding-bottom:1px}
+
+/* Thanh chọn chương trong banner */
+.chap-nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.chap-nav a{text-decoration:none;color:#fff;font-weight:700;font-size:.92rem;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);padding:9px 16px;border-radius:10px;transition:background .15s}
+.chap-nav a:hover,.chap-nav a:focus-visible{background:#fff;color:var(--brand)}
+.chapter{scroll-margin-top:80px}
