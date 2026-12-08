@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 10 · Vectơ trong mặt phẳng tọa độ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1d2330;--mute:#6b7280;--line:#e4e1d8;--accent:#0f6b63;--accent2:#e8f3f1;--T:#15803d;--F:#b91c1c;--warn:#fff7e0;--warnb:#f0b429;--hook:#eaf7ef;--hookb:#34a36a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.6;font-size:16px}
+.wrap{max-width:780px;margin:0 auto;padding:28px 18px 60px}
+header{margin-bottom:22px}
+.tag{display:inline-block;background:var(--accent);color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;letter-spacing:.3px}
+h1{font-size:26px;margin:10px 0 6px;line-height:1.25}
+.sub{color:var(--mute);margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.sec{display:flex;gap:12px;align-items:center;margin:0 0 12px}
+.num{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.sec h2{font-size:19px;margin:0;line-height:1.3}
+p{margin:8px 0}
+.hook{background:var(--hook);border-left:4px solid var(--hookb);border-radius:10px;padding:12px 14px;margin:12px 0}
+.trap{background:var(--warn);border-left:4px solid var(--warnb);border-radius:10px;padding:12px 14px;margin:12px 0}
+.def{background:var(--accent2);border-radius:10px;padding:12px 14px;margin:12px 0}
+.def b{color:var(--accent)}
+.btn{border:0;background:var(--accent);color:#fff;font:inherit;font-weight:600;border-radius:10px;padding:9px 14px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--accent);border:1.5px solid var(--accent)}
+.slider{width:100%;accent-color:var(--accent);margin:2px 0}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;margin-top:8px}
+.ctl label{font-size:14px;color:var(--mute);display:flex;justify-content:space-between}
+.ctl label b{color:var(--ink)}
+.svgbox{background:#fff;border-radius:12px;border:1px solid var(--line);padding:8px}
+svg text{font-family:"Be Vietnam Pro",sans-serif}
+.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.ro{border-radius:12px;padding:10px;text-align:center;background:#fafaf7;border:1px solid var(--line)}
+.ro .k{font-size:13px;color:var(--mute)}
+.ro .v{font-size:17px;font-weight:700;margin-top:2px}
+.ro.s{border-color:#93c5fd}.ro.c{border-color:#fdba74}.ro.p{border-color:#c4b5fd}
+.verdict{margin-top:10px;padding:12px 14px;border-radius:12px;background:#fafaf7;border:1px solid var(--line);font-weight:600}
+.reveal{margin-top:10px}
+.ans{display:none;background:#fafaf7;border:1px dashed #cfcab9;border-radius:10px;padding:12px;margin-top:8px}
+.ans.show{display:block}
+.q{margin:6px 0}
+.ex{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;background:#fcfcfa}
+.ex h3{margin:0 0 6px;font-size:16px;color:var(--accent)}
+.mini{font-size:14px;color:var(--mute)}
+table.cmp{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
+table.cmp th,table.cmp td{border:1px solid var(--line);padding:8px 6px;text-align:center}
+table.cmp th{background:#faf9f5}
+.ok-t{color:var(--T);font-weight:700}
+.bad-t{color:var(--F);font-weight:700}
+@media (max-width:560px){.readout{grid-template-columns:repeat(2,1fr)}h1{font-size:22px}.ctl{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in"><a class="brand" href="index.html"><span class="brand-mark">10</span><span>Toán 10 · KNTT</span></a><a class="home-link" href="index.html">← Danh mục bài</a></div></header>
+<div class="wrap">
+<header>
+  <span class="tag">Chương IV · Vectơ</span>
+  <h1>Bài 10. Vectơ trong mặt phẳng tọa độ</h1>
+  <p class="sub">Gắn mỗi vectơ với một cặp số (tọa độ) thì ta tính được tổng, hiệu, độ dài và kiểm tra cùng phương chỉ bằng phép tính số.</p>
+</header>
+
+<div class="hook"><b>Gợi mở.</b> Một bản tin dự báo cho biết tâm bão di chuyển thẳng đều từ điểm có tọa độ (13,8; 108,3) đến điểm (14,1; 106,3) trong 12 giờ. Chỉ với hai cặp số đó, ta có thể tìm vị trí tâm bão sau 9 giờ. Đó là ứng dụng của tọa độ vectơ.</div>
+
+<!-- 1 -->
+<div class="card">
+  <div class="sec"><div class="num">1</div><h2>Tọa độ của vectơ</h2></div>
+  <div class="def">
+    <div>Gọi <b>i</b> và <b>j</b> là hai vectơ đơn vị trên trục Ox và Oy. Với mỗi vectơ u, có duy nhất cặp số (x; y) sao cho <b>u = x·i + y·j</b>. Ta viết <b>u(x; y)</b>, và x, y gọi là hoành độ, tung độ của u.</div>
+    <div>Hai vectơ bằng nhau khi và chỉ khi chúng có cùng tọa độ.</div>
+  </div>
+  <p class="mini">Thử nghiệm: kéo thanh để chọn tọa độ của u. Hình hiển thị u = x·i + y·j.</p>
+  <div class="svgbox"><svg id="s1" viewBox="0 0 400 260" width="100%"></svg></div>
+  <div class="ctl">
+    <label>x <b id="x1v"></b></label>
+    <label>y <b id="y1v"></b></label>
+  </div>
+  <input id="x1" class="slider" type="range" min="-5" max="5" step="1" value="3">
+  <input id="y1" class="slider" type="range" min="-4" max="4" step="1" value="2">
+  <div class="readout" id="r1"></div>
+  <div class="verdict" id="v1"></div>
+
+  <div class="ex">
+    <h3>Ví dụ của mình</h3>
+    <p>Tìm tọa độ của i và j. Tìm tọa độ của vectơ 0.</p>
+    <div class="reveal"><button class="btn ghost rv" data-lbl="Xem đáp án">Xem đáp án</button>
+      <div class="ans"><p>i = 1·i + 0·j nên i(1; 0). j = 0·i + 1·j nên j(0; 1). Vectơ 0 = 0·i + 0·j nên có tọa độ (0; 0).</p></div></div>
+  </div>
+</div>
+
+<!-- 2 -->
+<div class="card">
+  <div class="sec"><div class="num">2</div><h2>Biểu thức tọa độ của các phép toán</h2></div>
+  <div class="def">
+    <div>Cho u(x; y) và v(x′; y′). Khi đó:</div>
+    <div>• u + v = (x + x′; y + y′) &nbsp;·&nbsp; u − v = (x − x′; y − y′)</div>
+    <div>• k·u = (kx; ky) với mọi số thực k</div>
+    <div>• v cùng phương với u (u ≠ 0) khi và chỉ khi có số k sao cho x′ = kx và y′ = ky.</div>
+  </div>
+  <p class="mini">Thử nghiệm: chọn u, v và k. Bảng tính các phép toán, và hình vẽ v nối tiếp sau u.</p>
+  <div class="svgbox"><svg id="s2" viewBox="0 0 400 260" width="100%"></svg></div>
+  <div class="ctl">
+    <label>u: x <b id="ux2v"></b></label>
+    <label>u: y <b id="uy2v"></b></label>
+    <label>v: x <b id="vx2v"></b></label>
+    <label>v: y <b id="vy2v"></b></label>
+    <label>k <b id="k2v"></b></label>
+  </div>
+  <input id="ux2" class="slider" type="range" min="-3" max="3" step="1" value="2">
+  <input id="uy2" class="slider" type="range" min="-3" max="3" step="1" value="-3">
+  <input id="vx2" class="slider" type="range" min="-3" max="3" step="1" value="2">
+  <input id="vy2" class="slider" type="range" min="-3" max="3" step="1" value="1">
+  <input id="k2" class="slider" type="range" min="-2" max="2" step="1" value="2">
+  <div id="tb2"></div>
+  <div class="verdict" id="v2"></div>
+
+  <div class="ex">
+    <h3>Ví dụ 2 (SGK, dạng tự giải)</h3>
+    <p>Cho a(1; 2) và b(3/2; 3). Tìm tọa độ của a + b và a − 2b. Hỏi a và b có cùng phương không?</p>
+    <div class="reveal"><button class="btn ghost rv" data-lbl="Xem gợi ý">Xem gợi ý</button>
+      <div class="ans"><p>Cộng từng tọa độ. Với a, b, kiểm tra xem (3/2)·a có bằng b không.</p></div></div>
+    <div class="reveal"><button class="btn ghost rv" data-lbl="Xem đáp án">Xem đáp án</button>
+      <div class="ans"><p>a + b = (5/2; 5). 2b = (3; 6) nên a − 2b = (−2; −4). Vì (3/2)·a = (3/2; 3) = b nên a và b cùng phương.</p></div></div>
+  </div>
+</div>
+
+<!-- 3 -->
+<div class="card">
+  <div class="sec"><div class="num">3</div><h2>Độ dài vectơ và khoảng cách giữa hai điểm</h2></div>
+  <div class="def">
+    <div>• Nếu u(x; y) thì <b>|u| = √(x² + y²)</b>.</div>
+    <div>• Với M(x; y) và N(x′; y′): <b>MN = (x′ − x; y′ − y)</b> và <b>MN = √((x′ − x)² + (y′ − y)²)</b>.</div>
+  </div>
+  <p class="mini">Thử nghiệm: kéo thanh để di chuyển hai điểm M và N. Hình hiển thị vectơ MN và khoảng cách.</p>
+  <div class="svgbox"><svg id="s3" viewBox="0 0 400 260" width="100%"></svg></div>
+  <div class="ctl">
+    <label>M: x <b id="mx3v"></b></label>
+    <label>M: y <b id="my3v"></b></label>
+    <label>N: x <b id="nx3v"></b></label>
+    <label>N: y <b id="ny3v"></b></label>
+  </div>
+  <input id="mx3" class="slider" type="range" min="-5" max="5" step="1" value="-3">
+  <input id="my3" class="slider" type="range" min="-4" max="4" step="1" value="-2">
+  <input id="nx3" class="slider" type="range" min="-5" max="5" step="1" value="4">
+  <input id="ny3" class="slider" type="range" min="-4" max="4" step="1" value="3">
+  <div class="readout" id="r3"></div>
+
+  <div class="ex">
+    <h3>Ví dụ 3 (SGK, dạng tự giải)</h3>
+    <p>Cho A(1; −2), B(3; 2), C(7; 4). a) Tìm tọa độ AB, BC và so sánh BA với BC. b) A, B, C có thẳng hàng không? c) Tìm D để ABCD là hình thoi.</p>
+    <div class="reveal"><button class="btn ghost rv" data-lbl="Xem gợi ý">Xem gợi ý</button>
+      <div class="ans"><p>Trừ tọa độ điểm đầu từ điểm cuối. Hình thoi là hình bình hành có hai cạnh kề bằng nhau: cần AD = BC và BA = BC.</p></div></div>
+    <div class="reveal"><button class="btn ghost rv" data-lbl="Xem đáp án">Xem đáp án</button>
+      <div class="ans"><p>a) AB = (2; 4), BC = (4; 2), |BA| = |BC| = 2√5. b) AB và BC không cùng phương (2/4 ≠ 4/2) nên A, B, C không thẳng hàng. c) AD = BC cho D − A = (4; 2), tức D(5; 0).</p></div></div>
+  </div>
+</div>
+
+<!-- 4 -->
+<div class="card">
+  <div class="sec"><div class="num">4</div><h2>Tọa độ trung điểm và trọng tâm</h2></div>
+  <div class="def">
+    <div>• Trung điểm I của AB: <b>I((x<sub>A</sub> + x<sub>B</sub>)/2; (y<sub>A</sub> + y<sub>B</sub>)/2)</b></div>
+    <div>• Trọng tâm G của tam giác ABC: <b>G((x<sub>A</sub> + x<sub>B</sub> + x<sub>C</sub>)/3; (y<sub>A</sub> + y<sub>B</sub> + y<sub>C</sub>)/3)</b></div>
+  </div>
+  <p class="mini">Thử nghiệm: kéo thanh để di chuyển ba đỉnh A, B, C. Điểm I (trung điểm AB) và G (trọng tâm) được tính và vẽ tự động.</p>
+  <div class="svgbox"><svg id="s4" viewBox="0 0 400 260" width="100%"></svg></div>
+  <div class="ctl">
+    <label>A: x <b id="ax4v"></b></label>
+    <label>A: y <b id="ay4v"></b></label>
+    <label>B: x <b id="bx4v"></b></label>
+    <label>B: y <b id="by4v"></b></label>
+    <label>C: x <b id="cx4v"></b></label>
+    <label>C: y <b id="cy4v"></b></label>
+  </div>
+  <input id="ax4" class="slider" type="range" min="-5" max="5" step="1" value="1">
+  <input id="ay4" class="slider" type="range" min="-4" max="4" step="1" value="3">
+  <input id="bx4" class="slider" type="range" min="-5" max="5" step="1" value="-2">
+  <input id="by4" class="slider" type="range" min="-4" max="4" step="1" value="3">
+  <input id="cx4" class="slider" type="range" min="-5" max="5" step="1" value="5">
+  <input id="cy4" class="slider" type="range" min="-4" max="4" step="1" value="1">
+  <div class="readout" id="r4"></div>
+
+  <div class="ex">
+    <h3>Ví dụ 4 (SGK, dạng tự giải)</h3>
+    <p>Cho ba điểm không thẳng hàng A(1; 3), B(−2; 6), C(5; 1). Tìm tọa độ trung điểm I của AB và trọng tâm G của tam giác ABC.</p>
+    <div class="reveal"><button class="btn ghost rv" data-lbl="Xem đáp án">Xem đáp án</button>
+      <div class="ans"><p>I(−1/2; 9/2). G((1 − 2 + 5)/3; (3 + 6 + 1)/3) = G(4/3; 10/3).</p></div></div>
+  </div>
+</div>
+
+<!-- 5 -->
+<div class="card">
+  <div class="sec"><div class="num">5</div><h2>Vận dụng: vị trí tâm bão</h2></div>
+  <p>Tâm bão di chuyển thẳng đều từ A(13,8; 108,3) đến B(14,1; 106,3) trong 12 giờ. Kéo thanh để xem vị trí M của tâm bão sau t giờ.</p>
+  <input id="t5" class="slider" type="range" min="0" max="12" step="1" value="9">
+  <div class="readout" id="r5"></div>
+  <div class="verdict" id="v5"></div>
+  <div class="trap"><b>Lưu ý:</b> cách tính này dùng bản đồ phẳng và chỉ đúng trong một đoạn đường ngắn. Trên bản đồ lớn hơn, sai số sẽ lớn hơn.</div>
+
+  <div class="ex">
+    <h3>Ví dụ của mình: lập quan hệ vectơ</h3>
+    <p>Tìm vị trí M của tâm bão sau 9 giờ. Hãy tìm mối liên hệ giữa AM và AB.</p>
+    <div class="reveal"><button class="btn ghost rv" data-lbl="Xem gợi ý">Xem gợi ý</button>
+      <div class="ans"><p>Vì tâm bão đi thẳng đều nên AM tỉ lệ với thời gian: AM = (9/12)·AB = (3/4)·AB.</p></div></div>
+    <div class="reveal"><button class="btn ghost rv" data-lbl="Xem đáp án">Xem đáp án</button>
+      <div class="ans"><p>AB = (0,3; −2). Tọa độ M = A + (3/4)·AB = (13,8 + 0,225; 108,3 − 1,5) = (14,025; 106,8).</p></div></div>
+  </div>
+</div>
+
+<!-- 6 -->
+<div class="card">
+  <div class="sec"><div class="num">6</div><h2>Tự kiểm tra</h2></div>
+  <div class="q"><b>Câu 1.</b> Cho u(2; −3) và v(4; 1). Tìm tọa độ 3u − v.</div>
+  <div class="reveal"><button class="btn ghost rv" data-lbl="Xem đáp án">Xem đáp án</button>
+    <div class="ans"><p>3u = (6; −9), 3u − v = (6 − 4; −9 − 1) = (2; −10).</p></div></div>
+  <div class="q" style="margin-top:14px"><b>Câu 2.</b> Cho M(1; 2) và N(4; 6). Tính tọa độ MN và độ dài MN.</div>
+  <div class="reveal"><button class="btn ghost rv" data-lbl="Xem đáp án">Xem đáp án</button>
+    <div class="ans"><p>MN = (3; 4), MN = √(9 + 16) = 5.</p></div></div>
+  <div class="q" style="margin-top:14px"><b>Câu 3.</b> Tam giác có các đỉnh A(0; 0), B(3; 0), C(0; 3). Tìm tọa độ trọng tâm G.</div>
+  <div class="reveal"><button class="btn ghost rv" data-lbl="Xem đáp án">Xem đáp án</button>
+    <div class="ans"><p>G((0 + 3 + 0)/3; (0 + 0 + 3)/3) = G(1; 1).</p></div></div>
+</div>
+
+<p class="mini" style="text-align:center">Bài 10 · Chương IV · Nội dung lý thuyết được diễn đạt lại từ SGK Toán 10 Kết nối tri thức; ví dụ và minh họa tự biên soạn.</p>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const dec=(v,d=2)=>{const r=Math.round(v*Math.pow(10,d))/Math.pow(10,d);return (Object.is(r,-0)?0:r).toString().replace('.',',');};
+const X=x=>200+x*22, Y=y=>135-y*22;
+const vf=(x,y)=>`(${dec(x)}; ${dec(y)})`;
+
+function grid(){
+  let s='';
+  for(let i=-6;i<=6;i++){ s+=`<line x1="${X(i)}" y1="${Y(-5)}" x2="${X(i)}" y2="${Y(5)}" stroke="#eeece4" stroke-width="1"/>`; }
+  for(let j=-5;j<=5;j++){ s+=`<line x1="${X(-6)}" y1="${Y(j)}" x2="${X(6)}" y2="${Y(j)}" stroke="#eeece4" stroke-width="1"/>`; }
+  s+=`<line x1="${X(-6)}" y1="${Y(0)}" x2="${X(6)}" y2="${Y(0)}" stroke="#9ca3af" stroke-width="1.5"/>`;
+  s+=`<line x1="${X(0)}" y1="${Y(-5)}" x2="${X(0)}" y2="${Y(5)}" stroke="#9ca3af" stroke-width="1.5"/>`;
+  s+=`<text x="${X(6)-4}" y="${Y(0)-6}" font-size="12" fill="#6b7280">x</text><text x="${X(0)+6}" y="${Y(5)+10}" font-size="12" fill="#6b7280">y</text><text x="${X(0)+5}" y="${Y(0)+14}" font-size="12" fill="#6b7280">O</text>`;
+  return s;
+}
+const defs=`<defs>
+  <marker id="mt" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#0f6b63"/></marker>
+  <marker id="mb" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#2563eb"/></marker>
+  <marker id="mo" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#ea580c"/></marker>
+  <marker id="mp" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#7c3aed"/></marker>
+</defs>`;
+function arrow(p,q,color,id,w=3,dash=''){
+  return `<line x1="${X(p[0])}" y1="${Y(p[1])}" x2="${X(q[0])}" y2="${Y(q[1])}" stroke="${color}" stroke-width="${w}" ${dash?`stroke-dasharray="${dash}"`:''} marker-end="url(#${id})"/>`;
+}
+function seg(p,q,color,w=2,dash=''){
+  return `<line x1="${X(p[0])}" y1="${Y(p[1])}" x2="${X(q[0])}" y2="${Y(q[1])}" stroke="${color}" stroke-width="${w}" ${dash?`stroke-dasharray="${dash}"`:''}/>`;
+}
+function dot(p,color,label,dx=8,dy=-8){
+  return `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="6" fill="${color}"/><text x="${X(p[0])+dx}" y="${Y(p[1])+dy}" font-size="14" font-weight="700" fill="${color}">${label}</text>`;
+}
+
+// ---- mục 1
+function s1(){
+  const x=+$('#x1').value, y=+$('#y1').value;
+  $('#x1v').textContent=x; $('#y1v').textContent=y;
+  let s=defs+grid();
+  s+=arrow([0,0],[1,0],'#2563eb','mb',2)+arrow([0,0],[0,1],'#2563eb','mb',2);
+  s+=`<text x="${X(1)-4}" y="${Y(0)+16}" font-size="13" font-weight="700" fill="#2563eb">i</text><text x="${X(0)+6}" y="${Y(1)-4}" font-size="13" font-weight="700" fill="#2563eb">j</text>`;
+  s+=seg([x,0],[x,y],'#9ca3af',1.5,'4 4')+seg([0,y],[x,y],'#9ca3af',1.5,'4 4');
+  s+=arrow([0,0],[x,y],'#0f6b63','mt',3.5);
+  s+=`<text x="${X(x)+6}" y="${Y(y)-6}" font-size="14" font-weight="700" fill="#0f6b63">u</text>`;
+  $('#s1').innerHTML=s;
+  $('#r1').innerHTML=`
+    <div class="ro s"><div class="k">u</div><div class="v">${vf(x,y)}</div></div>
+    <div class="ro c"><div class="k">x·i + y·j</div><div class="v">${x}·i + ${y}·j</div></div>
+    <div class="ro p"><div class="k">|u|</div><div class="v">${dec(Math.hypot(x,y))}</div></div>`;
+  $('#v1').innerHTML=`Tọa độ của u là (${x}; ${y}). Nếu u = 0 thì x = y = 0.`;
+}
+['#x1','#y1'].forEach(s=>$(s).addEventListener('input',s1));
+
+// ---- mục 2
+function s2(){
+  const ux=+$('#ux2').value, uy=+$('#uy2').value, vx=+$('#vx2').value, vy=+$('#vy2').value, k=+$('#k2').value;
+  ['ux2v','uy2v','vx2v','vy2v','k2v'].forEach((id,i)=>$('#'+id).textContent=[ux,uy,vx,vy,k][i]);
+  let s=defs+grid();
+  s+=arrow([0,0],[ux,uy],'#0f6b63','mt',3.5);
+  s+=arrow([ux,uy],[ux+vx,uy+vy],'#ea580c','mo',3);
+  s+=arrow([0,0],[ux+vx,uy+vy],'#7c3aed','mp',3,'6 4');
+  s+=`<text x="${X(ux)+6}" y="${Y(uy)-6}" font-size="13" font-weight="700" fill="#0f6b63">u</text>`;
+  s+=`<text x="${X(ux+vx)+6}" y="${Y(uy+vy)-6}" font-size="13" font-weight="700" fill="#7c3aed">u + v</text>`;
+  $('#s2').innerHTML=s;
+  const row=(name,a)=>`<tr><td style="text-align:left">${name}</td><td>(${dec(a[0],1)}; ${dec(a[1],1)})</td></tr>`;
+  $('#tb2').innerHTML=`<table class="cmp"><tr><th>Phép toán</th><th>Tọa độ</th></tr>
+    ${row('u + v',[ux+vx,uy+vy])}
+    ${row('u − v',[ux-vx,uy-vy])}
+    ${row('k·u',[k*ux,k*uy])}
+    </table>`;
+  const cross=ux*vy-uy*vx;
+  let msg;
+  if(ux===0&&uy===0) msg='u là vectơ-không nên không xét được cùng phương theo k.';
+  else if(cross!==0) msg='u và v không cùng phương (ux·vy − uy·vx ≠ 0).';
+  else{
+    const kk= ux!==0 ? vx/ux : vy/uy;
+    msg=`u và v cùng phương, với v = ${dec(kk,2)}·u.`;
+  }
+  $('#v2').innerHTML=msg;
+}
+['#ux2','#uy2','#vx2','#vy2','#k2'].forEach(s=>$(s).addEventListener('input',s2));
+
+// ---- mục 3
+function s3(){
+  const mx=+$('#mx3').value, my=+$('#my3').value, nx=+$('#nx3').value, ny=+$('#ny3').value;
+  ['mx3v','my3v','nx3v','ny3v'].forEach((id,i)=>$('#'+id).textContent=[mx,my,nx,ny][i]);
+  let s=defs+grid();
+  if(mx!==nx||my!==ny) s+=arrow([mx,my],[nx,ny],'#7c3aed','mp',3);
+  s+=dot([mx,my],'#0f6b63','M',8,-8)+dot([nx,ny],'#ea580c','N',8,-8);
+  $('#s3').innerHTML=s;
+  const dx=nx-mx, dy=ny-my;
+  $('#r3').innerHTML=`
+    <div class="ro s"><div class="k">MN</div><div class="v">(${dx}; ${dy})</div></div>
+    <div class="ro p"><div class="k">|MN| = MN</div><div class="v">${dec(Math.hypot(dx,dy))}</div></div>
+    <div class="ro c"><div class="k">MN²</div><div class="v">${dx*dx+dy*dy}</div></div>`;
+}
+['#mx3','#my3','#nx3','#ny3'].forEach(s=>$(s).addEventListener('input',s3));
+
+// ---- mục 4
+function s4(){
+  const A=[+$('#ax4').value,+$('#ay4').value], B=[+$('#bx4').value,+$('#by4').value], C=[+$('#cx4').value,+$('#cy4').value];
+  ['ax4v','ay4v','bx4v','by4v','cx4v','cy4v'].forEach((id,i)=>$('#'+id).textContent=[A[0],A[1],B[0],B[1],C[0],C[1]][i]);
+  const I=[(A[0]+B[0])/2,(A[1]+B[1])/2];
+  const G=[(A[0]+B[0]+C[0])/3,(A[1]+B[1]+C[1])/3];
+  let s=defs+grid();
+  s+=`<polygon points="${X(A[0])},${Y(A[1])} ${X(B[0])},${Y(B[1])} ${X(C[0])},${Y(C[1])}" fill="#e8f3f1" stroke="#0f6b63" stroke-width="2" stroke-linejoin="round"/>`;
+  s+=seg(C,I,'#7c3aed',1.5,'5 4');
+  s+=dot(A,'#1d2330','A',-14,16)+dot(B,'#1d2330','B',8,-8)+dot(C,'#1d2330','C',8,-8);
+  s+=`<circle cx="${X(I[0])}" cy="${Y(I[1])}" r="5" fill="#7c3aed"/><text x="${X(I[0])+8}" y="${Y(I[1])-6}" font-size="13" font-weight="700" fill="#7c3aed">I</text>`;
+  s+=`<circle cx="${X(G[0])}" cy="${Y(G[1])}" r="6" fill="#dc2626"/><text x="${X(G[0])+8}" y="${Y(G[1])+14}" font-size="13" font-weight="700" fill="#dc2626">G</text>`;
+  $('#s4').innerHTML=s;
+  const degenerate=((B[0]-A[0])*(C[1]-A[1])-(B[1]-A[1])*(C[0]-A[0]))===0;
+  $('#r4').innerHTML=`
+    <div class="ro s"><div class="k">I (trung điểm AB)</div><div class="v">${vf(I[0],I[1])}</div></div>
+    <div class="ro p"><div class="k">G (trọng tâm)</div><div class="v">${vf(G[0],G[1])}</div></div>
+    <div class="ro"><div class="k">ghi chú</div><div class="v" style="font-size:14px">${degenerate?'3 điểm thẳng hàng':'tam giác hợp lệ'}</div></div>`;
+}
+['#ax4','#ay4','#bx4','#by4','#cx4','#cy4'].forEach(s=>$(s).addEventListener('input',s4));
+
+// ---- mục 5
+function s5(){
+  const t=+$('#t5').value;
+  const A=[13.8,108.3], B=[14.1,106.3];
+  const k=t/12;
+  const M=[A[0]+k*(B[0]-A[0]), A[1]+k*(B[1]-A[1])];
+  $('#r5').innerHTML=`
+    <div class="ro"><div class="k">thời gian</div><div class="v">${t} giờ</div></div>
+    <div class="ro s"><div class="k">AM = (t/12)·AB</div><div class="v">${dec(k,2)}·AB</div></div>
+    <div class="ro c"><div class="k">M(x; y)</div><div class="v" style="font-size:15px">${vf(M[0],M[1])}</div></div>`;
+  $('#v5').innerHTML = t===9 ? 'Sau 9 giờ, tâm bão ở M(14,025; 106,8).' : `Sau ${t} giờ, tâm bão ở M${vf(M[0],M[1])}.`;
+}
+$('#t5').addEventListener('input',s5);
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.rv'); if(!b)return;
+  const box=b.parentElement.querySelector('.ans');
+  const open=box.classList.toggle('show');
+  b.textContent=open?'Ẩn':b.dataset.lbl;
+});
+
+s1(); s2(); s3(); s4(); s5();
+</script>
+</body>
+</html>
