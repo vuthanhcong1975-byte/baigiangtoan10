@@ -52,6 +52,28 @@ table.cmp th{background:#faf9f5}
 .ok-t{color:var(--T);font-weight:700}
 .bad-t{color:var(--F);font-weight:700}
 @media (max-width:560px){.readout{grid-template-columns:repeat(2,1fr)}h1{font-size:22px}.ctl{grid-template-columns:1fr}}
+
+/* Chuỗi bước: phải đi qua từng bước mới thấy lời giải */
+.chain{border:2px solid #d9ccf5;border-radius:14px;padding:14px;margin:14px 0;background:#fcfbff}
+.chain-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.chain-h b{color:var(--accent);font-size:16px}
+.prog{font-size:13px;color:var(--mute);font-weight:600;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.step{border-top:1px dashed #ddd6f3;padding:10px 0}
+.step:first-of-type{border-top:0}
+.sq{font-weight:600;display:flex;gap:10px;align-items:flex-start}
+.sn{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;display:inline-flex;align-items:center;justify-content:center}
+.step.done .sn{background:var(--T)}
+.sa{margin:6px 0 0 34px;color:var(--T);font-weight:600;font-size:15px}
+.opts{display:flex;flex-direction:column;gap:6px;margin:8px 0 0 34px}
+.opt{font:inherit;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
+.opt:hover{border-color:var(--accent)}
+.numrow{display:flex;gap:8px;margin:8px 0 0 34px;flex-wrap:wrap}
+.numin{font:inherit;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;width:180px}
+.chk{font:inherit;font-weight:600;background:var(--accent);color:#fff;border:0;border-radius:10px;padding:8px 14px;cursor:pointer}
+.hint{margin:6px 0 0 34px;color:var(--F);font-size:15px;min-height:0}
+.hint:empty{display:none}
+.solved{margin-top:10px;background:var(--T);color:#fff;border-radius:12px;padding:12px 14px}
+.solved .solution{margin-top:6px;color:#fff;font-weight:500}
 </style>
 </head>
 <body>
@@ -86,14 +108,8 @@ table.cmp th{background:#faf9f5}
   <div class="readout" id="r1"></div>
   <div class="verdict" id="v1"></div>
 
-  <div class="ex">
-    <h3>Ví dụ của mình: đoán hướng trước khi bấm</h3>
-    <p>Cho vectơ a. Hỏi (−3)a cùng hướng hay ngược hướng với a? Độ dài của nó gấp bao nhiêu lần |a|?</p>
-    <div class="reveal"><button class="btn ghost rv" data-lbl="Xem gợi ý">Xem gợi ý</button>
-      <div class="ans"><p>Hệ số k = −3 là số âm, và độ dài là |k|·|a|.</p></div></div>
-    <div class="reveal"><button class="btn ghost rv" data-lbl="Xem đáp án">Xem đáp án</button>
-      <div class="ans"><p>Ngược hướng với a. Độ dài |−3|·|a| = 3|a|, tức gấp 3 lần.</p></div></div>
-  </div>
+  <div class="chain" id="chainA"></div>
+
 </div>
 
 <!-- 2 -->
@@ -150,14 +166,8 @@ table.cmp th{background:#faf9f5}
   <input id="by3" class="slider" type="range" min="-3" max="3" step="1" value="1">
   <div class="verdict" id="v3"></div>
 
-  <div class="ex">
-    <h3>Ví dụ của mình: chứng minh ba điểm thẳng hàng</h3>
-    <p>Cho A(1; 2), B(3; 5), C(5; 8). Chứng minh A, B, C thẳng hàng.</p>
-    <div class="reveal"><button class="btn ghost rv" data-lbl="Xem gợi ý">Xem gợi ý</button>
-      <div class="ans"><p>Ba điểm thẳng hàng khi AB và AC cùng phương. Tìm số k sao cho AC = k·AB.</p></div></div>
-    <div class="reveal"><button class="btn ghost rv" data-lbl="Xem đáp án">Xem đáp án</button>
-      <div class="ans"><p>AB = (2; 3), AC = (4; 6) = 2·AB. Vậy AC = 2AB, nên A, B, C thẳng hàng.</p></div></div>
-  </div>
+  <div class="chain" id="chainB"></div>
+
 </div>
 
 <!-- 4 -->
@@ -416,6 +426,64 @@ document.addEventListener('click',e=>{
   const box=b.parentElement.querySelector('.ans');
   const open=box.classList.toggle('show');
   b.textContent=open?'Ẩn':b.dataset.lbl;
+});
+
+
+// ---- chuỗi bước (dùng chung cho các bài)
+function parseVal(str){
+  const t=String(str).trim().replace(',','.');
+  if(t.includes('/')){const [a,b]=t.split('/').map(Number); return b? a/b : NaN;}
+  return parseFloat(t);
+}
+function mountChain(id,cfg){
+  const root=document.getElementById(id);
+  let cur=0; const n=cfg.steps.length; let hintMsg={};
+  function render(){
+    let h=`<div class="chain-h"><b>${cfg.title}</b><span class="prog">Bước ${Math.min(cur+1,n)}/${n}</span></div>`;
+    cfg.steps.forEach((st,i)=>{
+      if(i>cur) return;
+      const done=i<cur;
+      h+=`<div class="step${done?' done':''}"><div class="sq"><span class="sn">${i+1}</span><span>${st.q}</span></div>`;
+      if(done){ h+=`<div class="sa">✔ ${st.show}</div>`; }
+      else if(st.type==='mcq'){
+        h+=`<div class="opts">${st.opts.map((o,j)=>`<button class="opt" data-i="${i}" data-j="${j}">${o}</button>`).join('')}</div>`;
+      } else {
+        h+=`<div class="numrow"><input class="numin" data-i="${i}" placeholder="${st.ph||'nhập đáp số'}" inputmode="decimal"><button class="chk" data-i="${i}">Kiểm tra</button></div>`;
+      }
+      h+=`<div class="hint">${(!done&&hintMsg[i])?hintMsg[i]:''}</div></div>`;
+    });
+    if(cur>=n) h+=`<div class="solved"><b>Đã qua hết các bước. Lời giải:</b><div class="solution">${cfg.solution}</div></div>`;
+    root.innerHTML=h;
+  }
+  function pass(i){ hintMsg[i]=''; cur=i+1; render(); }
+  function fail(i){ hintMsg[i]='Chưa đúng. Hãy xem lại: '+cfg.steps[i].hint; render(); }
+  root.addEventListener('click',e=>{
+    const o=e.target.closest('.opt');
+    if(o){ const i=+o.dataset.i, j=+o.dataset.j; (j===cfg.steps[i].ans)?pass(i):fail(i); return; }
+    const c=e.target.closest('.chk');
+    if(c){
+      const i=+c.dataset.i; const inp=root.querySelector(`.numin[data-i="${i}"]`);
+      const v=parseVal(inp.value); const st=cfg.steps[i];
+      (!isNaN(v) && Math.abs(v-st.ans)<=(st.tol||1e-6)) ? pass(i) : fail(i);
+    }
+  });
+  render();
+}
+mountChain('chainA',{
+  title:'Ví dụ: vectơ (−3)a',
+  steps:[
+    {type:'mcq',q:'Theo định nghĩa, k = −3 là số âm. Vectơ (−3)a có hướng thế nào so với a?',opts:['Cùng hướng với a','Ngược hướng với a','Vuông góc với a'],ans:1,hint:'với k &lt; 0 thì ka ngược hướng với a.',show:'k &lt; 0 nên (−3)a ngược hướng với a.'},
+    {type:'num',q:'Độ dài |(−3)a| gấp bao nhiêu lần |a|?',ans:3,ph:'nhập một số',hint:'độ dài của ka bằng |k|·|a|. Hãy tính |−3|.',show:'|(−3)a| = |−3|·|a| = 3|a|.'}
+  ],
+  solution:'(−3)a ngược hướng với a và dài gấp 3 lần a.'
+});
+mountChain('chainB',{
+  title:'Ví dụ: ba điểm thẳng hàng',
+  steps:[
+    {type:'mcq',q:'Muốn chứng minh A, B, C thẳng hàng, ta cần chỉ ra điều gì?',opts:['AB và AC cùng phương','AB và AC vuông góc','AB và AC có cùng độ dài'],ans:0,hint:'ba điểm thẳng hàng khi hai vectơ AB và AC cùng phương.',show:'Ba điểm thẳng hàng khi AB và AC cùng phương.'},
+    {type:'num',q:'Với A(1; 2), B(3; 5), C(5; 8) ta có AB = (2; 3) và AC = (4; 6). Tìm số k sao cho AC = k·AB.',ans:2,ph:'nhập một số',hint:'so sánh hoành độ: 4 chia cho 2 bằng bao nhiêu?',show:'AC = 2·AB.'}
+  ],
+  solution:'Vì AC = 2·AB nên AB và AC cùng phương, do đó A, B, C thẳng hàng.'
 });
 
 s1(); s2(); s3(); s4(); s5();
