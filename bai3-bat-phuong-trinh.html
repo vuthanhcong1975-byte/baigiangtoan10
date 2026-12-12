@@ -55,6 +55,11 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .item{padding:10px 0;border-bottom:1px solid var(--line)}
 .item:last-child{border-bottom:0}
 footer{margin-top:20px}
+.pane{background:#fbfaff;border:1px solid #e3dcf5;border-radius:18px;padding:16px;margin:16px 0;box-shadow:0 2px 10px rgba(60,40,110,.06)}
+.pane-bt{border-color:#c9bdf0;background:#f7f4ff}
+.pane-h{font-size:13px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#6b4fbb;margin:0 0 10px}
+.jump{display:flex;gap:10px;margin:6px 0 14px;flex-wrap:wrap}
+.jump a{text-decoration:none;font-weight:700;color:#6b4fbb;background:#fff;border:1.5px solid #c4b0f5;padding:8px 14px;border-radius:999px}
 </style>
 <link rel="stylesheet" href="css/site.css">
 </head>
@@ -65,6 +70,8 @@ footer{margin-top:20px}
 <p class="sub">Chương II · Bất phương trình và hệ bất phương trình bậc nhất hai ẩn · Lý thuyết theo SGK Toán 10 Kết nối tri thức, tập một, trang 22–25</p>
 
 <!-- 1 -->
+<nav class="jump" aria-label="Chuyển phần"><a href="#ly">Lý thuyết</a><a href="#bt">Giải Bài Tập</a></nav>
+<div class="pane pane-ly" id="ly"><div class="pane-h">Phần 1 · Lý thuyết</div>
 <section class="step">
   <div class="step-h"><div class="num">1</div><h2>Bất phương trình bậc nhất hai ẩn</h2></div>
   <div class="def">Bất phương trình bậc nhất hai ẩn x, y có dạng <span class="sym">ax + by ≤ c</span> (có thể là ≥, &lt;, &gt;), trong đó a, b, c là số thực đã cho, a và b không đồng thời bằng 0.</div>
@@ -131,7 +138,22 @@ footer{margin-top:20px}
   </div>
 </section>
 
-<footer class="muted">Lý thuyết theo SGK Toán 10 Kết nối tri thức, tập một, trang 22–25. Ví dụ và minh họa tự biên soạn. Bài tập cuối bài và phần hệ bất phương trình chưa đưa vào trang này.</footer>
+</div>
+<div class="pane pane-bt" id="bt"><div class="pane-h">Phần 2 · Giải Bài Tập</div>
+<section class="step">
+  <div class="step-h"><div class="num">✎</div><h2>Giải Bài Tập</h2></div>
+  <p class="muted">Mỗi bài có nhiều bước. Trả lời đúng bước nào thì mở bước tiếp theo. Lời giải chỉ hiện khi bạn đã qua hết các bước.</p>
+  <div class="chain" id="ch24"></div>
+  <div class="chain" id="ch25"></div>
+  <div class="chain" id="ch26"></div>
+  <div class="chain" id="ch27"></div>
+  <div class="chain" id="ch28"></div>
+  <div class="chain" id="ch29"></div>
+  <div class="chain" id="ch210"></div>
+  <div class="chain" id="ch211"></div>
+</section>
+</div>
+<footer class="muted">Lý thuyết diễn đạt lại từ SGK Toán 10 Kết nối tri thức, tập một. Bài tập lấy từ SGK và diễn đạt lại. Các bước gợi ý do người soạn.</footer>
 </div>
 
 <script>
@@ -225,6 +247,17 @@ function renderShop(){
     : `Bán ${x} bánh A và ${y} bánh B chỉ thu ${v} nghìn, <b>chưa đạt</b>. Thử tăng số bánh.`;
 }
 sxs.addEventListener("input",renderShop); sys.addEventListener("input",renderShop); renderShop();
+</script>
+<script src="js/chain.js"></script>
+<script>
+mountChain('ch24',{"title": "Bài 2.4: Nhận biết hệ bất phương trình bậc nhất hai ẩn", "problem": "Hệ bất phương trình nào sau đây là hệ bất phương trình bậc nhất hai ẩn? a) {x &lt; 0; y ≥ 0}; b) {x + y² &lt; 0; y − x &gt; 1}; c) {x + y + z &lt; 0; y &lt; 0}; d) {−2x + y &lt; 3²; 4²x + 3y &lt; 1}.", "steps": [{"type": "mcq", "q": "a) Hệ {x &lt; 0; y ≥ 0} có phải hệ bậc nhất hai ẩn không?", "opts": ["Có", "Không"], "ans": 0, "hint": "mỗi bất phương trình chỉ có x và y ở bậc nhất.", "show": "a) là hệ bậc nhất hai ẩn."}, {"type": "mcq", "q": "b) Hệ {x + y² &lt; 0; y − x &gt; 1} có phải không?", "opts": ["Có", "Không, vì có y²"], "ans": 1, "hint": "bậc của mỗi ẩn phải là 1.", "show": "b) không phải, vì có y²."}, {"type": "mcq", "q": "c) Hệ {x + y + z &lt; 0; y &lt; 0} có phải không?", "opts": ["Có", "Không, vì có ba ẩn x, y, z"], "ans": 1, "hint": "hệ bậc nhất hai ẩn chỉ có đúng hai ẩn.", "show": "c) không phải, vì có ẩn z."}, {"type": "mcq", "q": "d) Hệ {−2x + y &lt; 3²; 4²x + 3y &lt; 1} có phải không? (Lưu ý 3² và 4² là số)", "opts": ["Có", "Không"], "ans": 0, "hint": "3² = 9 và 4² = 16 là hằng số, không phải ẩn.", "show": "d) là hệ bậc nhất hai ẩn."}], "solution": "Chỉ a) và d) là hệ bất phương trình bậc nhất hai ẩn."});
+mountChain('ch25',{"title": "Bài 2.5: Biểu diễn miền nghiệm của hệ bất phương trình", "problem": "Biểu diễn miền nghiệm của mỗi hệ bất phương trình sau trên mặt phẳng tọa độ. a) {y − x &lt; −1; x &gt; 0; y &lt; 0}; b) {x ≥ 0; y ≥ 0; 2x + y ≤ 4}; c) {x ≥ 0; x + y &gt; 5; x − y &lt; 0}.", "steps": [{"type": "mcq", "q": "a) Điểm (1; −2) có thuộc miền nghiệm của {y − x &lt; −1; x &gt; 0; y &lt; 0} không?", "opts": ["Có", "Không"], "ans": 0, "hint": "thay x = 1, y = −2 vào từng bất phương trình.", "show": "Có: −2 − 1 = −3 &lt; −1; 1 &gt; 0; −2 &lt; 0."}, {"type": "mcq", "q": "a) Điểm (1; 0) có thuộc miền nghiệm không?", "opts": ["Có", "Không, vì y = 0 không thỏa y &lt; 0"], "ans": 1, "hint": "y &lt; 0 là bất đẳng thức ngặt, không chứa dấu bằng.", "show": "Không, vì y &lt; 0 là ngặt."}, {"type": "mcq", "q": "b) Điểm (0; 0) có thuộc miền nghiệm của {x ≥ 0; y ≥ 0; 2x + y ≤ 4} không?", "opts": ["Có", "Không"], "ans": 0, "hint": "thay vào cả ba bất phương trình.", "show": "Có: 0 ≥ 0, 0 ≥ 0, 0 ≤ 4."}, {"type": "mcq", "q": "b) Điểm (3; 1) có thuộc miền nghiệm không?", "opts": ["Có", "Không, vì 2·3 + 1 = 7 &gt; 4"], "ans": 1, "hint": "kiểm tra lại 2x + y ≤ 4.", "show": "Không, vì 7 &gt; 4."}, {"type": "mcq", "q": "c) Điểm (1; 5) có thuộc miền nghiệm của {x ≥ 0; x + y &gt; 5; x − y &lt; 0} không?", "opts": ["Có", "Không"], "ans": 0, "hint": "x + y = 6 &gt; 5 và x − y = −4 &lt; 0.", "show": "Có."}, {"type": "mcq", "q": "c) Điểm (0; 0) có thuộc miền nghiệm không?", "opts": ["Có", "Không, vì 0 + 0 không lớn hơn 5"], "ans": 1, "hint": "kiểm tra lại x + y &gt; 5.", "show": "Không."}], "solution": "a) Miền nghiệm là phần có chứa (1; −2), không lấy biên y = 0. b) Miền nằm ở góc gốc tọa độ, bị chặn bởi đường 2x + y = 4. c) Miền nằm trong phần x ≥ 0, phía trên đường x + y = 5 và phía dưới đường y = x."});
+mountChain('ch26',{"title": "Bài 2.6: Lập hệ bất phương trình cho bài toán mua thịt", "problem": "Một gia đình cần ít nhất 900 đơn vị protein và 400 đơn vị lipit trong thức ăn mỗi ngày. Mỗi kilôgam thịt bò chứa 800 đơn vị protein và 200 đơn vị lipit; mỗi kilôgam thịt lợn chứa 600 đơn vị protein và 400 đơn vị lipit. Gia đình chỉ mua nhiều nhất 1,6 kg thịt bò và 1,1 kg thịt lợn. Giá 1 kg thịt bò là 250 nghìn đồng, 1 kg thịt lợn là 160 nghìn đồng. Gọi x, y (kg) là số kilôgam thịt bò và thịt lợn mua. Tìm số kilôgam mỗi loại để chi phí ít nhất.", "steps": [{"type": "mcq", "q": "Điều kiện về protein là bất phương trình nào?", "opts": ["800x + 600y ≥ 900", "800x + 600y ≤ 900"], "ans": 0, "hint": "gia đình cần ít nhất 900 đơn vị, nên tổng phải lớn hơn hoặc bằng 900.", "show": "800x + 600y ≥ 900."}, {"type": "mcq", "q": "Điều kiện về lipit là bất phương trình nào?", "opts": ["200x + 400y ≥ 400", "200x + 400y ≤ 400"], "ans": 0, "hint": "lipit cũng cần ít nhất 400.", "show": "200x + 400y ≥ 400."}, {"type": "num", "q": "Tại đỉnh (0,3; 1,1), chi phí F = 250x + 160y bằng bao nhiêu nghìn đồng?", "ans": 251, "ph": "nhập một số", "hint": "thay x = 0,3 và y = 1,1 vào F. Nhớ đổi 0,3 và 1,1 thành số thập phân.", "show": "F = 250·0,3 + 160·1,1 = 75 + 176 = 251."}], "solution": "Chi phí ít nhất khi mua 0,3 kg thịt bò và 1,1 kg thịt lợn, với chi phí 251 nghìn đồng."});
+mountChain('ch27',{"title": "Bài 2.7: Nhận biết bất phương trình bậc nhất hai ẩn", "problem": "Bất phương trình nào sau đây là bất phương trình bậc nhất hai ẩn? A. x + y &gt; 3; B. x² + y² ≤ 4; C. (x − y)(3x + y) ≥ 1; D. y³ − 2 ≤ 0.", "steps": [{"type": "mcq", "q": "Chọn đáp án đúng.", "opts": ["A. x + y &gt; 3", "B. x² + y² ≤ 4", "C. (x − y)(3x + y) ≥ 1", "D. y³ − 2 ≤ 0"], "ans": 0, "hint": "bất phương trình bậc nhất hai ẩn có dạng ax + by &lt; c (hoặc tương tự), với x và y đều bậc nhất.", "show": "Đáp án A."}], "solution": "Đáp án A: x + y &gt; 3."});
+mountChain('ch28',{"title": "Bài 2.8: Số nghiệm của bất phương trình 2x + y &gt; 3", "problem": "Cho bất phương trình 2x + y &gt; 3. Khẳng định nào sau đây đúng? A. Bất phương trình có nghiệm duy nhất; B. Bất phương trình vô nghiệm; C. Bất phương trình có vô số nghiệm; D. Tập nghiệm là [3; +∞).", "steps": [{"type": "mcq", "q": "Chọn khẳng định đúng.", "opts": ["A. Nghiệm duy nhất", "B. Vô nghiệm", "C. Có vô số nghiệm", "D. Tập nghiệm là [3; +∞)"], "ans": 2, "hint": "chọn x = 0 thì y &gt; 3; chọn x = 10 thì y &gt; −17. Có vô số cặp (x; y).", "show": "Đáp án C."}], "solution": "Đáp án C: bất phương trình có vô số nghiệm."});
+mountChain('ch29',{"title": "Bài 2.9: Miền nghiệm của bất phương trình x − y &lt; 3", "problem": "Hình nào sau đây biểu diễn miền nghiệm của bất phương trình x − y &lt; 3? Hãy xác định đường biên và phía miền nghiệm.", "steps": [{"type": "mcq", "q": "Điểm O(0; 0) có thuộc miền nghiệm của x − y &lt; 3 không?", "opts": ["Có", "Không"], "ans": 0, "hint": "thay x = 0, y = 0: 0 &lt; 3 đúng.", "show": "Có, vì 0 &lt; 3."}, {"type": "mcq", "q": "Đường biên x − y = 3 cắt trục Ox tại điểm nào?", "opts": ["(3; 0)", "(0; 3)"], "ans": 0, "hint": "cho y = 0 thì x = 3.", "show": "Điểm (3; 0)."}, {"type": "mcq", "q": "Miền nghiệm nằm ở phía nào của đường biên?", "opts": ["Phía chứa gốc O", "Phía không chứa gốc O"], "ans": 0, "hint": "gốc O thỏa bất phương trình nên miền chứa O.", "show": "Miền nghiệm là phía chứa gốc O."}], "solution": "Miền nghiệm là nửa mặt phẳng chứa gốc O, bờ là đường thẳng x − y = 3 vẽ nét đứt (không lấy biên). Đối chiếu với hình trong SGK để chọn đáp án."});
+mountChain('ch210',{"title": "Bài 2.10: Nhận biết hệ bất phương trình bậc nhất hai ẩn", "problem": "Hệ bất phương trình nào sau đây là hệ bất phương trình bậc nhất hai ẩn? A. {x − y &lt; 0; 2y ≥ 0}; B. {3x + y³ &lt; 0; x + y &gt; 3}; C. {x + 2y &lt; 0; y² + 3 &lt; 0}; D. {−x³ + y &lt; 4; x + 2y &lt; 1}.", "steps": [{"type": "mcq", "q": "Chọn hệ bậc nhất hai ẩn.", "opts": ["A. {x − y &lt; 0; 2y ≥ 0}", "B. {3x + y³ &lt; 0; x + y &gt; 3}", "C. {x + 2y &lt; 0; y² + 3 &lt; 0}", "D. {−x³ + y &lt; 4; x + 2y &lt; 1}"], "ans": 0, "hint": "mọi ẩn phải có bậc 1, tức không có y³, y², x³.", "show": "Đáp án A."}], "solution": "Đáp án A."});
+mountChain('ch211',{"title": "Bài 2.11: Điểm thuộc miền nghiệm của hệ", "problem": "Cho hệ bất phương trình {x − y &lt; −3; 2y ≥ −4}. Điểm nào sau đây thuộc miền nghiệm của hệ? A. (0; 0); B. (−2; 1); C. (3; −1); D. (−3; 1).", "steps": [{"type": "mcq", "q": "Điểm (0; 0) có thuộc miền nghiệm không?", "opts": ["Có", "Không"], "ans": 1, "hint": "x − y = 0, và 0 &lt; −3 là sai.", "show": "Không."}, {"type": "mcq", "q": "Điểm (−2; 1) có thuộc miền nghiệm không? (Kiểm tra x − y &lt; −3)", "opts": ["Có", "Không"], "ans": 1, "hint": "x − y = −3, nhưng −3 &lt; −3 là sai vì bất đẳng thức ngặt.", "show": "Không."}, {"type": "mcq", "q": "Điểm (3; −1) có thuộc miền nghiệm không?", "opts": ["Có", "Không"], "ans": 1, "hint": "x − y = 4, và 4 &lt; −3 là sai.", "show": "Không."}, {"type": "mcq", "q": "Vậy điểm nào thuộc miền nghiệm của hệ?", "opts": ["A. (0; 0)", "B. (−2; 1)", "C. (3; −1)", "D. (−3; 1)"], "ans": 3, "hint": "thử điểm D vào cả hai bất phương trình.", "show": "Điểm (−3; 1): −3 − 1 = −4 &lt; −3 và 2·1 = 2 ≥ −4."}], "solution": "Đáp án D: (−3; 1)."});
 </script>
 </body>
 </html>
