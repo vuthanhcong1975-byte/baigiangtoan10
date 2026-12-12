@@ -102,3 +102,6 @@ footer.site b{color:var(--ink-2)}
 .hint:empty{display:none}
 .solved{margin-top:10px;background:#15803d;color:#fff;border-radius:12px;padding:12px 14px}
 .solved .solution{margin-top:6px;font-weight:500}
+
+.problem{background:#fff;border:1px solid #e3dcf5;border-radius:10px;padding:10px 12px;margin:0 0 10px;line-height:1.6}
+.problem b{color:#6b4fbb}

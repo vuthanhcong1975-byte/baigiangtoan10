@@ -10,6 +10,7 @@ function mountChain(id,cfg){
   let cur=0; const n=cfg.steps.length; const msg={};
   function render(){
     let h='<div class="chain-h"><b>'+cfg.title+'</b><span class="prog">Bước '+Math.min(cur+1,n)+'/'+n+'</span></div>';
+    if(cfg.problem) h+='<div class="problem"><b>Đề bài.</b> '+cfg.problem+'</div>';
     cfg.steps.forEach(function(st,i){
       if(i>cur) return;
       const done=i<cur;
