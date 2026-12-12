@@ -80,3 +80,25 @@ footer.site b{color:var(--ink-2)}
 .chap-nav a{text-decoration:none;color:#fff;font-weight:700;font-size:.92rem;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);padding:9px 16px;border-radius:10px;transition:background .15s}
 .chap-nav a:hover,.chap-nav a:focus-visible{background:#fff;color:var(--brand)}
 .chapter{scroll-margin-top:80px}
+
+/* Chuỗi bước (js/chain.js) */
+.chain{border:2px solid #d9ccf5;border-radius:14px;padding:14px;margin:14px 0;background:#fcfbff}
+.chain-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.chain-h b{color:var(--brand-2);font-size:16px}
+.prog{font-size:13px;color:var(--muted);font-weight:600;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.step-row{border-top:1px dashed #ddd6f3;padding:10px 0}
+.step-row:first-of-type{border-top:0}
+.sq{font-weight:600;display:flex;gap:10px;align-items:flex-start}
+.sn{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--brand-2);color:#fff;font-size:13px;display:inline-flex;align-items:center;justify-content:center}
+.step-row.done .sn{background:#15803d}
+.sa{margin:6px 0 0 34px;color:#15803d;font-weight:600;font-size:15px}
+.opts{display:flex;flex-direction:column;gap:6px;margin:8px 0 0 34px}
+.opt{font:inherit;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
+.opt:hover{border-color:var(--brand-2)}
+.numrow{display:flex;gap:8px;margin:8px 0 0 34px;flex-wrap:wrap}
+.numin{font:inherit;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;width:180px}
+.chk{font:inherit;font-weight:600;background:var(--brand-2);color:#fff;border:0;border-radius:10px;padding:8px 14px;cursor:pointer}
+.hint{margin:6px 0 0 34px;color:#b42318;font-size:15px}
+.hint:empty{display:none}
+.solved{margin-top:10px;background:#15803d;color:#fff;border-radius:12px;padding:12px 14px}
+.solved .solution{margin-top:6px;font-weight:500}
