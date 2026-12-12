@@ -83,9 +83,9 @@ footer.site b{color:var(--ink-2)}
 
 /* Chuỗi bước (js/chain.js) */
 .chain{border:2px solid #d9ccf5;border-radius:14px;padding:14px;margin:14px 0;background:#fcfbff}
-.chain-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
-.chain-h b{color:var(--brand-2);font-size:16px}
-.prog{font-size:13px;color:var(--muted);font-weight:600;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.chain-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:-14px -14px 10px;padding:12px 14px;border-radius:12px 12px 0 0;background:linear-gradient(135deg,#6b4fbb,#8b5cf6);color:#fff}
+.chain-h b{color:#fff;font-size:16px}
+.prog{font-size:13px;color:#4a2e8c;font-weight:700;background:#fff;border-radius:999px;padding:3px 10px}
 .step-row{border-top:1px dashed #ddd6f3;padding:10px 0}
 .step-row:first-of-type{border-top:0}
 .sq{font-weight:600;display:flex;gap:10px;align-items:flex-start}
@@ -103,5 +103,5 @@ footer.site b{color:var(--ink-2)}
 .solved{margin-top:10px;background:#15803d;color:#fff;border-radius:12px;padding:12px 14px}
 .solved .solution{margin-top:6px;font-weight:500}
 
-.problem{background:#fff;border:1px solid #e3dcf5;border-radius:10px;padding:10px 12px;margin:0 0 10px;line-height:1.6}
-.problem b{color:#6b4fbb}
+.problem{background:#fff7e0;border:1.5px solid #f0c75e;border-left:6px solid #e0a800;border-radius:10px;padding:12px 14px;margin:0 0 12px;line-height:1.6;color:#4a3800}
+.problem b{color:#8a5a00}
